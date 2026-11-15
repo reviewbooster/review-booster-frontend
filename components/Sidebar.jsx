@@ -453,7 +453,7 @@ export default function Sidebar({ unresolvedCount = 0, resetRequestCount = 0 }) 
               onClick={onItemClick}
               data-tour-nav={item.href}
               className={"flex items-center gap-3 px-3 " + itemPaddingClass + " rounded-lg text-sm font-medium transition-all duration-150 " +
-                (active ? "bg-purple-50 text-purple-600" : "text-gray-500 hover:text-gray-900 hover:bg-gray-50")}
+                (active ? "bg-purple-50 text-purple-700 shadow-[inset_3px_0_0_#7C3AED]" : "text-gray-500 hover:text-gray-900 hover:bg-gray-50 hover:translate-x-0.5")}
             >
               <Icon active={active} />
               <span>{item.label}</span>
@@ -527,7 +527,7 @@ export default function Sidebar({ unresolvedCount = 0, resetRequestCount = 0 }) 
                             key={href}
                             href={href}
                             className={"flex items-center gap-3 pl-6 pr-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 relative " +
-                              (active ? "bg-purple-50 text-purple-600" : "text-gray-500 hover:text-gray-900 hover:bg-gray-50")}
+                              (active ? "bg-purple-50 text-purple-700 shadow-[inset_3px_0_0_#7C3AED]" : "text-gray-500 hover:text-gray-900 hover:bg-gray-50 hover:translate-x-0.5")}
                           >
                             <span>{label}</span>
                             {itemCount > 0 && (
@@ -603,7 +603,7 @@ export default function Sidebar({ unresolvedCount = 0, resetRequestCount = 0 }) 
       </aside>
 
       {/* -------- MOBILE TOP BAR -------- */}
-      <div className="flex md:hidden fixed top-0 left-0 right-0 h-14 bg-white border-b border-gray-100 z-30 items-center justify-between px-4">
+      <div className="flex md:hidden fixed top-0 left-0 right-0 h-14 bg-white/85 backdrop-blur-xl border-b border-gray-100 z-30 items-center justify-between px-4">
         <div className="flex items-center gap-3 min-w-0">
           <button
             onClick={function() { setDrawerOpen(true); }}
@@ -678,7 +678,7 @@ export default function Sidebar({ unresolvedCount = 0, resetRequestCount = 0 }) 
 
       {/* -------- MOBILE BOTTOM NAV -------- */}
       <nav
-        className="flex md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 z-30"
+        className="flex md:hidden fixed bottom-0 left-0 right-0 bg-white/85 backdrop-blur-xl border-t border-gray-100 z-30"
         style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       >
         {user?.role === "super_admin" ? (
@@ -808,7 +808,7 @@ export default function Sidebar({ unresolvedCount = 0, resetRequestCount = 0 }) 
                             href={href}
                             onClick={function() { setDrawerOpen(false); }}
                             className={"flex items-center gap-3 pl-6 pr-3 py-3 rounded-lg text-sm font-medium transition-all duration-150 " +
-                              (active ? "bg-purple-50 text-purple-600" : "text-gray-500 hover:text-gray-900 hover:bg-gray-50")}
+                              (active ? "bg-purple-50 text-purple-700 shadow-[inset_3px_0_0_#7C3AED]" : "text-gray-500 hover:text-gray-900 hover:bg-gray-50 hover:translate-x-0.5")}
                           >
                             <span>{label}</span>
                             {itemCount > 0 && (

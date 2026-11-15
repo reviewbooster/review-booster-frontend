@@ -1,4 +1,4 @@
-﻿/**
+/**
  * components/OwnerSidebar.jsx
  *
  * Phase 2 (Owner Dashboard & Multi-Location spec, section 4): the Owner
@@ -204,7 +204,7 @@ export default function OwnerSidebar() {
                 key={item.href}
                 href={item.href}
                 className={"flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 " +
-                  (active ? "bg-purple-50 text-purple-600" : "text-gray-500 hover:text-gray-900 hover:bg-gray-50")}
+                  (active ? "bg-purple-50 text-purple-700 shadow-[inset_3px_0_0_#7C3AED]" : "text-gray-500 hover:text-gray-900 hover:bg-gray-50 hover:translate-x-0.5")}
               >
                 <Icon name={item.icon} active={active} />
                 <span>{item.label}</span>
@@ -262,7 +262,7 @@ export default function OwnerSidebar() {
       </aside>
 
       {/* -------- MOBILE TOP BAR -------- */}
-      <div className="flex md:hidden fixed top-0 left-0 right-0 h-14 bg-white border-b border-gray-100 z-30 items-center justify-between px-4">
+      <div className="flex md:hidden fixed top-0 left-0 right-0 h-14 bg-white/85 backdrop-blur-xl border-b border-gray-100 z-30 items-center justify-between px-4">
         <div className="flex items-center gap-2 min-w-0">
           <img src="/logo-lockup.png" alt="ReviewBooster" className="h-7 w-auto -ml-4 pointer-events-none" />
           <span className="inline-flex items-center px-1.5 py-1 rounded-md border border-purple-200 bg-purple-50 text-purple-700 text-[9px] font-bold uppercase tracking-wide leading-none">
@@ -312,7 +312,7 @@ export default function OwnerSidebar() {
 
       {/* -------- MOBILE BOTTOM NAV (5 items: 4 primary + More) -------- */}
       <nav
-        className="flex md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 z-30"
+        className="flex md:hidden fixed bottom-0 left-0 right-0 bg-white/85 backdrop-blur-xl border-t border-gray-100 z-30"
         style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       >
         <div className="flex justify-around w-full py-1">

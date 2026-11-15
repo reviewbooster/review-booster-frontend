@@ -296,8 +296,8 @@ export default function LoginPage() {
 
       {/* Background pattern */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-brand-500/5 rounded-full blur-3xl" />
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-brand-500/20 rounded-full blur-3xl animate-float" />
+        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl animate-float" />
       </div>
 
       <div className="relative w-full max-w-sm animate-slide-up">
@@ -305,7 +305,7 @@ export default function LoginPage() {
         {/* Logo */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2.5 mb-3">
-            <img src="/icon-192.png" alt="ReviewBooster" className="w-10 h-10 rounded-xl" />
+            <img src="/icon-192.png" alt="ReviewBooster" className="w-10 h-10 rounded-xl shadow-lg shadow-purple-500/30" />
             <span className="text-white font-bold text-2xl tracking-tight">
               Review<span className="text-brand-500">Booster</span>
             </span>
@@ -314,7 +314,7 @@ export default function LoginPage() {
         </div>
 
         {/* Card */}
-        <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8">
+        <div className="bg-white/[0.06] backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-2xl shadow-black/30">
 
           {router.query.reason === 'suspended' && !error && (
             <div className="mb-5 p-3.5 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-start gap-2">
@@ -343,7 +343,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@gmail.com"
-className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-white placeholder-white/25 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500/50 transition-colors duration-150"
+className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-white placeholder-white/25 text-sm focus:outline-none focus:ring-4 focus:ring-brand-500/20 focus:border-brand-500/60 transition-all duration-200"
               />
             </div>
 
@@ -361,7 +361,7 @@ className="w-full px-4 py-3 rounded-xl border border-white/10 bg-white/5 text-wh
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="********"
-className="login-password-input w-full px-4 py-3 pr-11 rounded-xl border border-white/10 bg-white/5 text-white placeholder-white/25 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500/50 transition-colors duration-150"
+className="login-password-input w-full px-4 py-3 pr-11 rounded-xl border border-white/10 bg-white/5 text-white placeholder-white/25 text-sm focus:outline-none focus:ring-4 focus:ring-brand-500/20 focus:border-brand-500/60 transition-all duration-200"
                 />
                 <button
                   type="button"
@@ -416,7 +416,7 @@ className="w-3.5 h-3.5 rounded border-white/20 bg-white/5 text-brand-500 focus:r
             <button
               type="submit"
               disabled={loading}
-className="w-full py-3 rounded-xl bg-brand-500 text-white font-bold text-sm hover:bg-brand-600 active:scale-[0.98] transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+className="w-full py-3 rounded-xl bg-gradient-to-b from-brand-500 to-brand-600 shadow-glow-sm hover:shadow-glow hover:-translate-y-px text-white font-bold text-sm active:scale-[0.98] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
               {loading ? (
                 <>
                   <span className="spinner w-4 h-4" />
