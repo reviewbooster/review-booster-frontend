@@ -19,6 +19,7 @@ import DashboardLayout from '../../components/DashboardLayout';
 import withAuth from '../../components/withAuth';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../lib/api';
+import { drawBrandedPoster, downloadBrandedQrPoster } from '../../lib/qrPoster';
 
 function fmtDate(d) {
   if (!d) return '—';
@@ -46,41 +47,10 @@ function roundRect(ctx, x, y, w, h, r) {
 // print templates, just staff-scoped.
 function drawStaffCard(ctx, W, H, businessName, staffName, qrImg) {
   ctx.clearRect(0, 0, W, H);
-  var g = ctx.createLinearGradient(0, 0, W*0.4, H);
-  g.addColorStop(0, '#7C3AED');
-  g.addColorStop(1, '#4F46E5');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = 'rgba(255,255,255,0.07)';
-  ctx.beginPath(); ctx.arc(Math.round(W*0.85), Math.round(H*0.08), Math.round(W*0.25), 0, Math.PI*2); ctx.fill();
-
-  var shortBiz = businessName.length > 16 ? businessName.substring(0, 16) + '...' : businessName;
-  ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold ' + Math.round(W*0.078) + 'px Arial';
-  ctx.textAlign = 'center';
-  ctx.fillText(shortBiz, W/2, Math.round(H*0.11));
-
-  ctx.fillStyle = 'rgba(255,255,255,0.68)';
-  ctx.font = Math.round(W*0.042) + 'px Arial';
-  ctx.fillText('Scan to share your feedback', W/2, Math.round(H*0.17));
-
-  var pad = Math.round(W*0.09);
-  var cY  = Math.round(H*0.22);
-  var cH  = Math.round(H*0.54);
-  ctx.fillStyle = '#ffffff';
-  roundRect(ctx, pad, cY, W-pad*2, cH, Math.round(W*0.05));
-  ctx.fill();
-  var qrP = Math.round((W-pad*2)*0.82);
-  ctx.drawImage(qrImg, Math.round((W-qrP)/2), cY + Math.round((cH-qrP)/2), qrP, qrP);
-
-  var shortStaff = staffName.length > 16 ? staffName.substring(0, 16) + '...' : staffName;
-  ctx.fillStyle = '#FCD34D';
-  ctx.font = 'bold ' + Math.round(W*0.06) + 'px Arial';
-  ctx.fillText(shortStaff, W/2, Math.round(H*0.87));
-
-  ctx.fillStyle = 'rgba(255,255,255,0.4)';
-  ctx.font = Math.round(W*0.03) + 'px Arial';
-  ctx.fillText('Powered by ReviewBooster', W/2, Math.round(H*0.95));
+  ctx.save();
+  ctx.scale(W / 1748, H / 2480);
+  drawBrandedPoster(ctx, qrImg, businessName, staffName);
+  ctx.restore();
 }
 
 function StaffQrCard({ staffMember, baseQrUrl, businessName, onCopy, copied }) {
@@ -92,7 +62,7 @@ function StaffQrCard({ staffMember, baseQrUrl, businessName, onCopy, copied }) {
     if (!canvas) return;
     var svgEl = document.getElementById(svgId);
     if (!svgEl) return;
-    var W = 280, H = 360;
+    var W = 280, H = 397;
     canvas.width = W; canvas.height = H;
     var svgData = new XMLSerializer().serializeToString(svgEl);
     var blob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
@@ -106,11 +76,9 @@ function StaffQrCard({ staffMember, baseQrUrl, businessName, onCopy, copied }) {
   }, [staffMember._id, businessName]);
 
   function handleDownload() {
-    if (!canvasRef.current) return;
-    var link = document.createElement('a');
-    link.href     = canvasRef.current.toDataURL('image/png');
-    link.download = (businessName || 'staff').replace(/\s+/g, '-').toLowerCase() + '-' + staffMember.name.replace(/\s+/g, '-').toLowerCase() + '-qr.png';
-    link.click();
+    var svgEl = document.getElementById(svgId);
+    if (!svgEl) return;
+    downloadBrandedQrPoster(svgEl, businessName || 'Our Business', staffMember.name).catch(function() {});
   }
 
   return (

@@ -18,13 +18,13 @@ export default function withAuth(WrappedPage, options = {}) {
     const [justSwitchedBranch] = useState(() => {
       if (typeof window === "undefined") return false;
       const flag = sessionStorage.getItem("rb_branch_switch") === "1";
-      if (flag) sessionStorage.removeItem("rb_branch_switch");
       return flag;
     });
 
     useEffect(() => {
       if (isLoading) return;
       if (!isAuthenticated) { router.replace("/login"); return; }
+      if (router.pathname.startsWith("/owner")) sessionStorage.removeItem("rb_branch_switch");
       if (user?.must_change_password) { router.replace("/change-password"); return; }
 
       // New businesses land here until they finish (or skip) the post-signup

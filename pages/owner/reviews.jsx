@@ -1,4 +1,4 @@
-﻿/**
+/**
  * pages/owner/reviews.jsx
  *
  * Phase 5 (Owner Dashboard spec, "Reviews, Analytics and Campaigns",
@@ -187,7 +187,7 @@ var DEFAULT_THANK_REFER_TEMPLATE = 'Hi {{name}}, thank you so much for the {{rat
 // useful instead of being blocked outright.
 var PLAIN_THANK_YOU_TEMPLATE = 'Hi {{name}}, thank you so much for the {{rating}}-star rating! We really appreciate you taking the time to share your feedback.';
 
-var PLAIN_FOLLOW_UP_TEMPLATE = 'Hi {{name}}, thank you for sharing your feedback with us. We're sorry to hear your experience fell short, and we'd like to make it right -- could you share a bit more so we can follow up?';
+var PLAIN_FOLLOW_UP_TEMPLATE = "Hi {{name}}, thank you for sharing your feedback with us. We're sorry to hear your experience fell short, and we'd like to make it right -- could you share a bit more so we can follow up?";
 
 function fillTemplate(template, vars) {
   var result = template;

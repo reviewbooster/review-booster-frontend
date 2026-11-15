@@ -1,4 +1,4 @@
-﻿import { useState, useEffect, useRef, Fragment } from 'react';
+import { useState, useEffect, useRef, Fragment } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -7,6 +7,7 @@ import DashboardLayout from '../../components/DashboardLayout';
 import withAuth from '../../components/withAuth';
 import api from '../../lib/api';
 import { isStandalonePWA } from '../../lib/waLink';
+import { downloadBrandedQrPoster } from '../../lib/qrPoster';
 
 // -- Business-type-aware placement guidance --------------------------------
 // Same generic + specific layering pattern used everywhere else in this app.
@@ -347,25 +348,8 @@ function QrPage() {
   function handleDownloadPNG() {
     try { localStorage.setItem('rb_qr_shared', '1'); } catch (e) {}
     var svgEl = document.getElementById('business-qr-svg');
-    if (!svgEl) return;
-    var svgData = new XMLSerializer().serializeToString(svgEl);
-    var canvas  = document.createElement('canvas');
-    canvas.width = 480; canvas.height = 480;
-    var ctx  = canvas.getContext('2d');
-    var img  = new Image();
-    var blob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
-    var burl = URL.createObjectURL(blob);
-    img.onload = function() {
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, 480, 480);
-      ctx.drawImage(img, 0, 0, 480, 480);
-      URL.revokeObjectURL(burl);
-      var link = document.createElement('a');
-      link.href     = canvas.toDataURL('image/png');
-      link.download = (qrData ? qrData.business_name.replace(/\s+/g, '-').toLowerCase() : 'review') + '-qr-code.png';
-      link.click();
-    };
-    img.src = burl;
+    if (!svgEl || !qrData) return;
+    downloadBrandedQrPoster(svgEl, qrData.business_name).catch(function() {});
   }
 
   function handleDownloadSVG() {
