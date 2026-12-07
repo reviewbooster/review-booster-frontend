@@ -1,10 +1,11 @@
-import { useEffect } from 'react';
+﻿import { useEffect } from 'react';
 import '../styles/globals.css';
 import { AuthProvider } from '../context/AuthContext';
 import { useRouter } from 'next/router';
 import CookieConsent from '../components/CookieConsent';
 import PushPermissionPrompt from '../components/PushPermissionPrompt';
 import { trackPageview } from '../lib/analytics';
+import SplashScreen from '../components/SplashScreen';
 
 /**
  * GlobalModalScrollLock
@@ -77,6 +78,7 @@ function PageviewTracker() {
 export default function App({ Component, pageProps }) {
   return (
     <AuthProvider>
+      <SplashScreen />
       <GlobalModalScrollLock />
       <PageviewTracker />
       <CookieConsent />
