@@ -3,7 +3,7 @@
  * The owner's Success Story: two short questions, an optional testimonial,
  * and explicit, separate permissions. Their results are attached
  * automatically (they don't calculate anything). Nothing is published from
- * here -- ReviewBooster reviews it first, and the owner can withdraw their
+ * here -- GroX reviews it first, and the owner can withdraw their
  * permission at any time.
  */
 import { useState, useEffect } from 'react';
@@ -198,7 +198,7 @@ function SuccessStoryPage() {
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 space-y-4">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-900 mb-1.5">What changed after using ReviewBooster?</label>
+                  <label className="block text-sm font-semibold text-gray-900 mb-1.5">What changed after using GroX?</label>
                   <textarea rows={4} maxLength={1000} disabled={locked} value={whatChanged}
                     onChange={function(e) { setWhatChanged(e.target.value); }}
                     placeholder="e.g. More customers now leave reviews, and we catch complaints before they go public."

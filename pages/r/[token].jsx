@@ -1,4 +1,4 @@
-/**
+﻿/**
  * pages/r/[token].jsx
  * Customer-facing review page.
  * PUBLIC -- no auth required.
@@ -60,10 +60,10 @@ function BackButton({ onClick }) {
 function BusinessHeader({ business, subtitle }) {
   return (
     <div
-      className="pt-12 pb-16 flex flex-col items-center px-5"
+      className="pt-12 pb-16 flex flex-col items-center px-5 relative overflow-hidden"
       style={{ background: 'linear-gradient(135deg,#7C3AED 0%,#4F46E5 100%)' }}
     >
-      <div className="w-20 h-20 rounded-full bg-white flex items-center justify-center shadow-xl mb-4 animate-pop-in">
+      <div className="w-20 h-20 rounded-full bg-white flex items-center justify-center shadow-xl ring-4 ring-white/30 mb-4 animate-pop-in">
         {business.brand_logo_url ? (
           <img
             src={business.brand_logo_url}
@@ -378,7 +378,7 @@ export default function PublicReviewPage() {
     return (
       <>
         <Head>
-          <title>ReviewBooster</title>
+          <title>GroX</title>
           <meta name="robots" content="noindex, nofollow" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
         </Head>
@@ -386,7 +386,7 @@ export default function PublicReviewPage() {
           className="min-h-screen flex items-center justify-center px-5"
           style={{ background: 'linear-gradient(135deg,#7C3AED 0%,#4F46E5 100%)' }}
         >
-          <div className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-sm text-center">
+          <div className="bg-white rounded-3xl shadow-2xl p-8 w-full max-w-sm text-center animate-scale-in">
             <h1 className="text-lg font-bold text-gray-900 mb-6">{t('langTitle')}</h1>
             <div className="flex flex-col gap-3">
               {LANGUAGES.map(function (l) {
@@ -395,7 +395,7 @@ export default function PublicReviewPage() {
                     key={l.code}
                     type="button"
                     onClick={function () { setLang(l.code); setLangSelected(true); }}
-                    className="w-full py-3 rounded-xl border border-gray-200 text-base font-semibold text-gray-800 hover:border-purple-400 hover:bg-purple-50 transition-colors"
+                    className="w-full py-3 rounded-xl border border-gray-200 text-base font-semibold text-gray-800 hover:border-purple-400 hover:bg-purple-50 hover:-translate-y-px active:scale-[0.98] transition-all duration-200"
                   >
                     {l.label}
                   </button>
@@ -411,10 +411,10 @@ export default function PublicReviewPage() {
   return (
     <>
       <Head>
-        <title>{business ? ('Rate ' + business.name) : 'ReviewBooster'}</title>
-        <meta property="og:title" content={business ? ("Rate " + business.name) : "ReviewBooster"} />
+        <title>{business ? ('Rate ' + business.name) : 'GroX'}</title>
+        <meta property="og:title" content={business ? ("Rate " + business.name) : "GroX"} />
         <meta property="og:description" content={business ? ("Share your experience with " + business.name + " -- it only takes a minute.") : "Share your experience -- it only takes a minute."} />
-        <meta property="og:image" content={business && business.brand_logo_url ? business.brand_logo_url : "https://reviewbooster.adcend.in/og-image.jpg"} />
+        <meta property="og:image" content={business && business.brand_logo_url ? business.brand_logo_url : "https://grox.adcend.in/og-image.jpg"} />
         <meta name="robots" content="noindex, nofollow" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
@@ -473,7 +473,7 @@ export default function PublicReviewPage() {
           {screen === SCREEN.IDENTIFY && business && (
             <>
               <BusinessHeader business={business} subtitle={t('feedbackHelps')} />
-              <div className="bg-white rounded-t-3xl -mt-6 px-6 pt-8 pb-8 relative">
+              <div className="bg-white rounded-t-3xl -mt-6 px-6 pt-8 pb-8 relative animate-slide-up">
                 <h2 className="text-lg font-bold text-gray-900 text-center mb-2">{t('beforeYouRate')}</h2>
                 <p className="text-xs text-gray-400 text-center mb-6">
                   {t('beforeYouRateSub')}
@@ -488,7 +488,7 @@ export default function PublicReviewPage() {
                       placeholder={t('namePlaceholder')}
                       value={idName}
                       onChange={function (e) { setIdName(e.target.value); }}
-                      className="w-full bg-gray-100 rounded-xl px-4 py-3 text-base sm:text-sm text-gray-700 placeholder-gray-400 outline-none focus:ring-2 focus:ring-purple-200"
+                      className="w-full bg-gray-100 rounded-xl px-4 py-3.5 text-base sm:text-sm text-gray-700 placeholder-gray-400 outline-none border border-transparent focus:bg-white focus:border-purple-300 focus:ring-4 focus:ring-purple-200/60 transition-all duration-200"
                     />
                   </div>
                   <div className="mb-5 flex gap-2">
@@ -513,13 +513,13 @@ export default function PublicReviewPage() {
                       placeholder={t('phonePlaceholder')}
                       value={idPhone}
                       onChange={function (e) { setIdPhone(e.target.value); }}
-                      className="flex-1 min-w-0 bg-gray-100 rounded-xl px-4 py-3 text-base sm:text-sm text-gray-700 placeholder-gray-400 outline-none focus:ring-2 focus:ring-purple-200"
+                      className="flex-1 min-w-0 bg-gray-100 rounded-xl px-4 py-3.5 text-base sm:text-sm text-gray-700 placeholder-gray-400 outline-none border border-transparent focus:bg-white focus:border-purple-300 focus:ring-4 focus:ring-purple-200/60 transition-all duration-200"
                     />
                   </div>
                   <button
                     type="submit"
                     disabled={idSubmitting}
-                    className="w-full py-3 rounded-xl text-white font-bold text-sm transition-opacity hover:opacity-90 disabled:opacity-50"
+                    className="w-full py-3 rounded-xl text-white font-bold text-sm transition-all duration-200 hover:-translate-y-px hover:shadow-lg hover:shadow-purple-500/30 active:scale-[0.98] disabled:opacity-50"
                     style={{ backgroundColor: '#7C3AED' }}
                   >
                     {idSubmitting ? t('pleaseWait') : t('continue')}
@@ -541,7 +541,7 @@ export default function PublicReviewPage() {
             <>
               <BusinessHeader business={business} subtitle={t('feedbackHelps')} />
               <div className="px-5 pb-8" style={{ marginTop: '-32px' }}>
-                <div className="relative bg-white rounded-2xl shadow-lg p-6 text-center animate-slide-up" style={{ animationDelay: '150ms' }}>
+                <div className="relative bg-white rounded-3xl shadow-2xl shadow-purple-900/10 p-6 text-center animate-slide-up" style={{ animationDelay: '150ms' }}>
                   {draftScreen && <BackButton onClick={function () { setDraftScreen(false); }} />}
                   {issueScreen === 'A' && <BackButton onClick={function () { setIssueScreen(null); }} />}
                   {issueScreen === 'B' && <BackButton onClick={function () { setIssueScreen('A'); }} />}
@@ -574,7 +574,7 @@ export default function PublicReviewPage() {
                               key={c.key}
                               type="button"
                               onClick={function () { toggleChip(c.key); }}
-                              className={'text-sm font-semibold py-3 px-2 rounded-xl border text-center transition-colors ' + (isSelected ? 'border-purple-400 bg-purple-50 text-purple-700' : 'border-gray-200 text-gray-600 hover:border-purple-300 hover:text-purple-600')}
+                              className={'text-sm font-semibold py-3 px-2 rounded-xl border text-center transition-all duration-150 active:scale-95 ' + (isSelected ? 'border-purple-400 bg-purple-50 text-purple-700' : 'border-gray-200 text-gray-600 hover:border-purple-300 hover:text-purple-600')}
                             >
                               {c.label}
                             </button>
@@ -618,7 +618,7 @@ export default function PublicReviewPage() {
                               type="button"
                               onClick={handleCopyDraft}
                               disabled={submitting}
-                              className="flex-1 py-3 rounded-xl text-white font-bold text-sm transition-opacity hover:opacity-90 disabled:opacity-50 flex items-center justify-center gap-2"
+                              className="flex-1 py-3 rounded-xl text-white font-bold text-sm transition-all duration-200 hover:-translate-y-px hover:shadow-lg hover:shadow-purple-500/30 active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-2"
                               style={{ backgroundColor: '#7C3AED' }}
                             >
                               <GoogleLogo />
@@ -663,7 +663,7 @@ export default function PublicReviewPage() {
                                     key={issue.key}
                                     type="button"
                                     onClick={function () { handleSelectIssue(issue.key); }}
-                                    className={'text-sm font-semibold py-3 px-2 rounded-xl border text-center transition-colors ' + (isSel ? 'border-purple-400 bg-purple-50 text-purple-700' : 'border-gray-200 text-gray-600 hover:border-purple-300 hover:text-purple-600')}
+                                    className={'text-sm font-semibold py-3 px-2 rounded-xl border text-center transition-all duration-150 active:scale-95 ' + (isSel ? 'border-purple-400 bg-purple-50 text-purple-700' : 'border-gray-200 text-gray-600 hover:border-purple-300 hover:text-purple-600')}
                                   >
                                     {issue.label}
                                   </button>
@@ -677,7 +677,7 @@ export default function PublicReviewPage() {
                         type="button"
                         onClick={handleIssueContinue}
                         disabled={selectedIssueKeys.length === 0}
-                        className="w-full mt-1 py-3 rounded-xl text-white font-bold text-sm transition-opacity hover:opacity-90 disabled:opacity-40"
+                        className="w-full mt-1 py-3 rounded-xl text-white font-bold text-sm transition-all duration-200 hover:-translate-y-px hover:shadow-lg hover:shadow-purple-500/30 active:scale-[0.98] disabled:opacity-40"
                         style={{ backgroundColor: '#7C3AED' }}
                       >
                         {t('continue')}
@@ -747,7 +747,7 @@ export default function PublicReviewPage() {
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="w-full py-3 rounded-xl text-white font-bold text-sm transition-opacity hover:opacity-90 disabled:opacity-50 flex items-center justify-center gap-2"
+                        className="w-full py-3 rounded-xl text-white font-bold text-sm transition-all duration-200 hover:-translate-y-px hover:shadow-lg hover:shadow-purple-500/30 active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-2"
                         style={{ backgroundColor: '#7C3AED' }}
                       >
                         {submitting
@@ -780,7 +780,7 @@ export default function PublicReviewPage() {
                         <button
                           type="button"
                           onClick={handleRatingContinue}
-                          className="w-full mt-4 py-3 rounded-xl text-white font-bold text-sm transition-opacity hover:opacity-90"
+                          className="w-full mt-4 py-3 rounded-xl text-white font-bold text-sm transition-all duration-200 hover:-translate-y-px hover:shadow-lg hover:shadow-purple-500/30 active:scale-[0.98]"
                           style={{ backgroundColor: '#7C3AED' }}
                         >
                           {t('continue')}
@@ -800,7 +800,7 @@ export default function PublicReviewPage() {
             <>
               <BusinessHeader business={business} subtitle={t('feedbackHelps')} />
               <div className="px-5 pb-8" style={{ marginTop: '-32px' }}>
-                <div className="bg-white rounded-2xl shadow-lg p-8 text-center">
+                <div className="bg-white rounded-3xl shadow-2xl shadow-purple-900/10 p-8 text-center animate-scale-in">
                   <p className="text-5xl mb-4">{'🎉'}</p>
                   <h1 className="text-xl font-bold text-gray-900 mb-2">
                     {t('thanksGreatRating')}
@@ -834,7 +834,7 @@ export default function PublicReviewPage() {
             <>
               <BusinessHeader business={business} subtitle={t('feedbackHelps')} />
               <div className="px-5 pb-8" style={{ marginTop: '-32px' }}>
-                <div className="bg-white rounded-2xl shadow-lg p-8 text-center">
+                <div className="bg-white rounded-3xl shadow-2xl shadow-purple-900/10 p-8 text-center animate-scale-in">
                   <p className="text-5xl mb-4">{'🙏'}</p>
                   <h1 className="text-xl font-bold text-gray-900 mb-2">
                     {t('thankYouHonesty')}

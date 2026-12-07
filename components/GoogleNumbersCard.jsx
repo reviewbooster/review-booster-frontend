@@ -1,8 +1,8 @@
-/**
+﻿/**
  * components/GoogleNumbersCard.jsx
  * "Your results" -- the owner's own Google review count and rating (baseline
- * -> latest) next to what ReviewBooster has actually tracked since they
- * joined. ReviewBooster can't read a business's Google numbers, so those are
+ * -> latest) next to what GroX has actually tracked since they
+ * joined. GroX can't read a business's Google numbers, so those are
  * typed in by the owner and always labelled that way; the activity figures
  * are counted from real records. Nothing here is estimated.
  */
@@ -161,7 +161,7 @@ export default function GoogleNumbersCard({ readOnly }) {
         {saved && <span className="text-xs text-green-600 font-medium">{'\u2713 Saved'}</span>}
       </div>
       <p className="text-xs text-gray-400 mb-4">
-        Your Google numbers, and what ReviewBooster has done for you since you joined.
+        Your Google numbers, and what GroX has done for you since you joined.
       </p>
 
       <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">On Google (entered by you)</p>
@@ -242,7 +242,7 @@ export default function GoogleNumbersCard({ readOnly }) {
       <div className="h-px bg-gray-100 my-5" />
 
       <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">
-        {'Tracked by ReviewBooster since ' + fmtDate(data.since)}
+        {'Tracked by GroX since ' + fmtDate(data.since)}
       </p>
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
         <Tile label="QR scans" value={activity.qr_scans || 0} />

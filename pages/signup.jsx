@@ -107,7 +107,7 @@ export default function SignupPage() {
 
   return (
     <div className="min-h-screen bg-gray-50 flex items-start sm:items-center justify-center p-4 py-8">
-      <SEO title="Sign Up" description="Create your free ReviewBooster account and start collecting Google reviews today." path="/signup" />
+      <SEO title="Sign Up" description="Create your free GroX account and start collecting Google reviews today." path="/signup" />
 
       <div className="relative w-full max-w-sm">
 
@@ -137,7 +137,7 @@ export default function SignupPage() {
 
               <h1 className="text-gray-900 text-xl font-bold mt-5 mb-2">Get more reviews.<br />Grow your business.</h1>
               <p className="text-gray-400 text-sm leading-relaxed mb-6">
-                {'ReviewBooster helps you collect real customer feedback, boost your Google ratings, and turn happy customers into loyal fans.'}
+                {'GroX helps you collect real customer feedback, boost your Google ratings, and turn happy customers into loyal fans.'}
               </p>
 
               <button

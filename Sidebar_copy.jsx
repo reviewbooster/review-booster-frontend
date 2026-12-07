@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+﻿import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useAuth } from "../context/AuthContext";
@@ -382,7 +382,7 @@ export default function Sidebar({ unresolvedCount = 0, resetRequestCount = 0 }) 
         <div className="px-6 py-5 border-b border-gray-100">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <img src="/logo-lockup.png" alt="ReviewBooster" className="h-7 w-auto" />
+              <img src="/logo-lockup.png" alt="GroX" className="h-7 w-auto" />
             </div>
             <button
               onClick={toggleNotifications}
@@ -493,7 +493,7 @@ export default function Sidebar({ unresolvedCount = 0, resetRequestCount = 0 }) 
           >
             <HamburgerIcon />
           </button>
-          <img src="/logo-lockup.png" alt="ReviewBooster" className="h-6 w-auto" />
+          <img src="/logo-lockup.png" alt="GroX" className="h-6 w-auto" />
         </div>
 
         <div className="flex items-center gap-2">
@@ -637,7 +637,7 @@ export default function Sidebar({ unresolvedCount = 0, resetRequestCount = 0 }) 
       >
         <div className="flex items-center justify-between px-5 h-14 border-b border-gray-100 shrink-0">
           <div className="flex items-center gap-2">
-            <img src="/logo-lockup.png" alt="ReviewBooster" className="h-6 w-auto" />
+            <img src="/logo-lockup.png" alt="GroX" className="h-6 w-auto" />
           </div>
           <button
             onClick={function() { setDrawerOpen(false); }}

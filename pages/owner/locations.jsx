@@ -1,4 +1,4 @@
-﻿/**
+/**
  * pages/owner/locations.jsx
  *
  * Phase 3 (Locations and Team, spec section 7): real location management
@@ -65,8 +65,8 @@ function LocationFormModal({ initial, onClose, onSaved }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40" onClick={onClose}>
-      <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm p-5" onClick={function(e) { e.stopPropagation(); }}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm" onClick={onClose}>
+      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-sm p-5 animate-scale-in" onClick={function(e) { e.stopPropagation(); }}>
         <h2 className="font-bold text-gray-900 mb-4">{isEdit ? 'Edit Location' : 'Add Location'}</h2>
         <form onSubmit={handleSubmit}>
           {error && (
@@ -100,7 +100,7 @@ function LocationFormModal({ initial, onClose, onSaved }) {
 function LocationCard({ loc, onEdit, onToggleStatus, onMakeDefault, onOpenWorkspace, busy, opening }) {
   const isActive = loc.status === 'active';
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 flex flex-col gap-3">
+    <div className="card hover-lift !p-4 flex flex-col gap-3">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
@@ -263,12 +263,12 @@ function OwnerLocationsPage() {
       {locations === null ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {[1, 2].map(function(i) {
-            return <div key={i} className="h-28 rounded-2xl bg-gray-100 animate-pulse" />;
+            return <div key={i} className="h-28 rounded-2xl skeleton" />;
           })}
         </div>
       ) : locations.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm py-16 flex flex-col items-center text-center px-6">
-          <p className="text-4xl mb-3">{'📍'}</p>
+        <div className="card !py-16 flex flex-col items-center text-center px-6">
+          <p className="text-4xl mb-3 animate-float">{'📍'}</p>
           <p className="text-sm font-semibold text-gray-700 mb-1">No locations yet</p>
           <p className="text-xs text-gray-400">Add your first location to start collecting reviews there.</p>
         </div>

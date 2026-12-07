@@ -376,7 +376,7 @@ function DashboardPage() {
         <div className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6">
             <h1 className="text-xl font-bold text-gray-900 mb-1">You're ready!</h1>
-            <p className="text-sm text-gray-500 mb-5">Your business is set up. Let's show you what you can do with ReviewBooster.</p>
+            <p className="text-sm text-gray-500 mb-5">Your business is set up. Let's show you what you can do with GroX.</p>
 
             <div className="grid grid-cols-3 gap-2.5 mb-5">
               <div className="bg-gray-50 rounded-xl p-3">

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * components/BillingPanel.jsx
  * The full billing UI — status banner, plan cards, UPI payment modal —
  * extracted from what used to be its own page so it can be embedded
@@ -139,7 +139,7 @@ function PaymentModal({ plan, onClose }) {
 
   function handleWhatsapp() {
     var number = (info?.contact_whatsapp || '').replace(/[^\d+]/g, '').replace(/^\+/, '');
-    var msg = "Hi! I'd like to upgrade to the " + plan.name + " plan on ReviewBooster" +
+    var msg = "Hi! I'd like to upgrade to the " + plan.name + " plan on GroX" +
       (plan.price_monthly ? ' (\u20B9' + plan.price_monthly + '/mo)' : '') +
       ". I've made the UPI payment \u2014 please confirm and activate my account.";
     var url = number

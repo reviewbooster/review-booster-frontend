@@ -1,4 +1,4 @@
-/**
+﻿/**
  * pages/dashboard/admin/success-stories.jsx
  * Super Admin -> Growth -> Success Stories. One workspace for the whole
  * pipeline: businesses whose own numbers show growth (Potential), invitations,
@@ -152,7 +152,7 @@ function CardsSection({ story }) {
         </button>
       </div>
       {!data.namePermitted && (
-        <p className="text-[11px] text-gray-400 mt-2">The owner did not permit their business name, so cards show "A ReviewBooster customer".</p>
+        <p className="text-[11px] text-gray-400 mt-2">The owner did not permit their business name, so cards show "A GroX customer".</p>
       )}
     </div>
   );
@@ -223,7 +223,7 @@ function StoryDetail({ id, onChanged }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-8">
         <div>
-          <Field label="What changed after using ReviewBooster">
+          <Field label="What changed after using GroX">
             <p className="text-sm text-gray-800 whitespace-pre-wrap">{story.what_changed || '\u2014'}</p>
           </Field>
           <Field label="Result they are happiest with">

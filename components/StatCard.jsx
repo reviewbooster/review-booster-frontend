@@ -29,7 +29,7 @@ function parseValue(v) {
   return { num: parseFloat(m[1]), suffix: m[2], dec: dot === -1 ? 0 : m[1].length - dot - 1 };
 }
 
-function CountUp({ value }) {
+export function CountUp({ value }) {
   var parsed = parseValue(value);
   var fromRef = useRef(0);
   var [display, setDisplay] = useState(parsed ? (0).toFixed(parsed.dec) + parsed.suffix : value);

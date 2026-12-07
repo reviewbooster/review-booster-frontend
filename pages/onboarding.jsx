@@ -199,7 +199,7 @@ export default function OnboardingPage() {
 
   return (
     <div className="min-h-screen bg-sidebar flex items-start sm:items-center justify-center p-4 py-8">
-      <SEO title="Set Up Your Business" description="Finish setting up your ReviewBooster account." path="/onboarding" />
+      <SEO title="Set Up Your Business" description="Finish setting up your GroX account." path="/onboarding" />
 
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-40 -right-40 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl" />
@@ -364,7 +364,7 @@ export default function OnboardingPage() {
                 </span>
                 <div>
                   <h1 className="text-white text-lg font-bold">Set your starting point</h1>
-                  <p className="text-white/40 text-sm mt-0.5">Before ReviewBooster starts tracking your growth, we need your current Google numbers.</p>
+                  <p className="text-white/40 text-sm mt-0.5">Before GroX starts tracking your growth, we need your current Google numbers.</p>
                 </div>
               </div>
 

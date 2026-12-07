@@ -238,7 +238,7 @@ function BusinessDetailPage() {
                     </>
                   )}
                   <a
-                    href={'mailto:' + data.owner.email + '?subject=' + encodeURIComponent('ReviewBooster — ' + data.business.name)}
+                    href={'mailto:' + data.owner.email + '?subject=' + encodeURIComponent('GroX — ' + data.business.name)}
                     className="text-xs font-semibold px-3 py-1.5 rounded-lg border border-gray-200 text-gray-600 hover:border-purple-300 transition-colors text-center"
                   >
                     Email Owner
@@ -303,7 +303,7 @@ function BusinessDetailPage() {
           <div className="bg-white rounded-2xl border border-gray-100 p-5">
             <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">Engine B \u2014 Their Own Referral Code</p>
             <p className="font-mono font-bold text-gray-900 text-lg">{data.referrals.own_code || '\u2014'}</p>
-            <p className="text-xs text-gray-400 mt-1">Used to refer other businesses to ReviewBooster.</p>
+            <p className="text-xs text-gray-400 mt-1">Used to refer other businesses to GroX.</p>
           </div>
         </>
       ) : null}

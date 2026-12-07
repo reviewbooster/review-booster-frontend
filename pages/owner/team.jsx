@@ -31,7 +31,7 @@ import OwnerDashboardLayout from '../../components/OwnerDashboardLayout';
 import withAuth from '../../components/withAuth';
 import api from '../../lib/api';
 
-const LOGIN_URL = 'https://reviewbooster.adcend.in/login';
+const LOGIN_URL = 'https://grox.adcend.in/login';
 
 function fmtDate(d) {
   if (!d) return '—';
@@ -55,7 +55,7 @@ function normalizePhoneForWhatsapp(raw) {
 function buildInviteMessage(name, email, password) {
   return (
     'Hi ' + name + ',\n\n' +
-    'You\'ve been added as a Branch Manager on ReviewBooster.\n\n' +
+    'You\'ve been added as a Branch Manager on GroX.\n\n' +
     'Login link: ' + LOGIN_URL + '\n' +
     'Username: ' + email + '\n' +
     'Temporary password: ' + password + '\n\n' +
@@ -69,7 +69,7 @@ function buildInviteMessage(name, email, password) {
 function buildResendMessage(name, email) {
   return (
     'Hi ' + name + ',\n\n' +
-    'Here\'s your ReviewBooster login again:\n\n' +
+    'Here\'s your GroX login again:\n\n' +
     'Login link: ' + LOGIN_URL + '\n' +
     'Username: ' + email + '\n\n' +
     'If you\'ve forgotten your password, ask your manager to reset it.'

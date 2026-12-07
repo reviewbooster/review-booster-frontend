@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import Sidebar from "./Sidebar";
 import InstallAppBanner from './InstallAppBanner';
@@ -33,7 +33,7 @@ export default function DashboardLayout({ children, title, subtitle, showBack = 
 
   return (
     <ProductFeaturesProvider>
-      <div className="flex min-h-screen bg-gray-50">
+      <div className="flex min-h-screen">
         <Sidebar unresolvedCount={unresolvedCount} resetRequestCount={resetRequestCount} />
         <main className="flex-1 min-w-0 md:ml-60 px-4 md:px-8 pt-16 pb-24 md:pt-8 md:pb-8 min-h-screen">
           <InstallAppBanner />
@@ -53,7 +53,7 @@ export default function DashboardLayout({ children, title, subtitle, showBack = 
               )}
               {title && (
                 <div className="min-w-0">
-                  <h1 className="text-lg font-bold text-gray-900 truncate">{title}</h1>
+                  <h1 className="text-xl md:text-2xl font-extrabold tracking-tight text-gray-900 truncate">{title}</h1>
                   {subtitle && <p className="text-xs text-gray-400 mt-0.5 truncate">{subtitle}</p>}
                 </div>
               )}

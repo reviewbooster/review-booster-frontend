@@ -1,4 +1,4 @@
-/**
+﻿/**
  * pages/login.jsx
  *
  * Login screen. Connects to POST /api/auth/login.
@@ -280,7 +280,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen bg-sidebar flex items-center justify-center p-4">
-      <SEO title="Log In" description="Log in to your ReviewBooster dashboard to manage reviews, feedback, and referrals." path="/login" />
+      <SEO title="Log In" description="Log in to your GroX dashboard to manage reviews, feedback, and referrals." path="/login" />
 
       <style jsx>{`
         .login-password-input:-webkit-autofill,
@@ -305,9 +305,9 @@ export default function LoginPage() {
         {/* Logo */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2.5 mb-3">
-            <img src="/icon-192.png" alt="ReviewBooster" className="w-10 h-10 rounded-xl shadow-lg shadow-purple-500/30" />
+            <img src="/icon-192.png" alt="GroX" className="w-10 h-10 rounded-xl shadow-lg shadow-purple-500/30" />
             <span className="text-white font-bold text-2xl tracking-tight">
-              Review<span className="text-brand-500">Booster</span>
+              Gro<span className="text-brand-500">X</span>
             </span>
           </div>
           <p className="text-white/40 text-sm">Sign in to your account</p>

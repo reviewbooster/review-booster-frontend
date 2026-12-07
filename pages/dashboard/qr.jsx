@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, Fragment } from 'react';
+﻿import { useState, useEffect, useRef, Fragment } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -95,7 +95,7 @@ function drawTemplate(ctx, W, H, name, qrImg, businessName) {
     ctx.fillText('Scan to leave a review', Math.round(W*0.24), Math.round(H*0.53));
     ctx.fillStyle = 'rgba(255,255,255,0.42)';
     ctx.font = Math.round(W*0.026) + 'px Arial';
-    ctx.fillText('Powered by ReviewBooster', Math.round(W*0.24), Math.round(H*0.87));
+    ctx.fillText('Powered by GroX', Math.round(W*0.24), Math.round(H*0.87));
     var qrCC = Math.round(H * 0.72);
     ctx.drawImage(qrImg, Math.round(W*0.5 + (W*0.5-qrCC)/2), Math.round((H-qrCC)/2), qrCC, qrCC);
 
@@ -133,7 +133,7 @@ function drawTemplate(ctx, W, H, name, qrImg, businessName) {
     ctx.fillStyle = 'rgba(255,255,255,0.4)';
     ctx.font = Math.round(W*0.034) + 'px Arial';
     ctx.textAlign = 'center';
-    ctx.fillText('Powered by ReviewBooster', W/2, Math.round(H*0.935));
+    ctx.fillText('Powered by GroX', W/2, Math.round(H*0.935));
   }
 }
 
@@ -471,7 +471,7 @@ function QrPage() {
 
   return (
     <>
-      <Head><title>QR Code | ReviewBooster</title></Head>
+      <Head><title>QR Code | GroX</title></Head>
       <DashboardLayout>
 
         {showAllTemplates && qrData && (

@@ -29,6 +29,7 @@ import OwnerDashboardLayout from '../../components/OwnerDashboardLayout';
 import withAuth from '../../components/withAuth';
 import api from '../../lib/api';
 import { useAuth } from '../../context/AuthContext';
+import { CountUp } from '../../components/StatCard';
 
 const RANGE_PRESETS = [
   { key: '7',  label: '7 days' },
@@ -39,9 +40,9 @@ const RANGE_PRESETS = [
 
 function StatCard({ label, value, accent }) {
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4">
+    <div className="card hover-lift !p-4">
       <p className="text-xs font-semibold text-gray-400 mb-1.5">{label}</p>
-      <p className={'text-2xl font-bold leading-none ' + (accent || 'text-gray-900')}>{value}</p>
+      <p className={'text-3xl font-extrabold tracking-tight leading-none tabular-nums ' + (accent || 'text-gray-900')}><CountUp value={value} /></p>
     </div>
   );
 }
@@ -51,7 +52,7 @@ function OverviewSkeleton() {
     <OwnerDashboardLayout title="Overview" subtitle="Loading…">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
         {[1, 2, 3, 4].map(function(i) {
-          return <div key={i} className="h-24 rounded-2xl bg-gray-100 animate-pulse" />;
+          return <div key={i} className="h-24 rounded-2xl skeleton" />;
         })}
       </div>
     </OwnerDashboardLayout>
@@ -60,7 +61,7 @@ function OverviewSkeleton() {
 
 function BranchComparisonTable({ rows }) {
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden mb-6">
+    <div className="card !p-0 overflow-hidden mb-6">
       <div className="px-5 pt-4 pb-1">
         <h2 className="text-sm font-bold text-gray-900">Branch comparison</h2>
       </div>
@@ -76,7 +77,7 @@ function BranchComparisonTable({ rows }) {
               <th className="px-5 py-2 font-semibold text-right">Conversion</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-50">
+          <tbody className="divide-y divide-gray-50 [&>tr]:transition-colors [&>tr:hover]:bg-purple-50/40">
             {rows.map(function(row) {
               return (
                 <tr key={row.location_id || 'unassigned'}>
@@ -209,8 +210,8 @@ function OwnerOverviewPage() {
                 key={r.key}
                 type="button"
                 onClick={function() { setRangeKey(r.key); }}
-                className={'px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ' +
-                  (rangeKey === r.key ? 'bg-white text-purple-600 shadow-sm' : 'text-gray-500 hover:text-gray-700')}
+                className={'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-200 ' +
+                  (rangeKey === r.key ? 'bg-white text-purple-700 shadow-md' : 'text-gray-500 hover:text-gray-700')}
               >
                 {r.label}
               </button>
@@ -238,7 +239,7 @@ function OwnerOverviewPage() {
       </div>
 
       {rangeKey === 'custom' && (!customStart || !customEnd) ? (
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 text-center text-sm text-gray-400 mb-6">
+        <div className="card text-center text-sm text-gray-400 mb-6">
           Pick both a start and end date to see this range.
         </div>
       ) : (
@@ -258,7 +259,7 @@ function OwnerOverviewPage() {
             <BranchComparisonTable rows={byLocation} />
           )}
 
-          <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 mb-6">
+          <div className="card !p-5 mb-6">
             <div className="flex items-center justify-between mb-3">
               <h2 className="text-sm font-bold text-gray-900">Your locations</h2>
               <Link href="/owner/locations" className="text-xs font-semibold text-purple-600 hover:text-purple-700">
@@ -293,15 +294,15 @@ function OwnerOverviewPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <Link href="/owner/analytics" className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 hover:border-purple-200 transition-colors">
+            <Link href="/owner/analytics" className="card hover-lift !p-4 hover:border-purple-200">
               <p className="text-sm font-semibold text-gray-800">View Analytics {'→'}</p>
               <p className="text-xs text-gray-400 mt-1">Trends and comparisons across branches</p>
             </Link>
-            <Link href="/owner/reviews" className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 hover:border-purple-200 transition-colors">
+            <Link href="/owner/reviews" className="card hover-lift !p-4 hover:border-purple-200">
               <p className="text-sm font-semibold text-gray-800">View Reviews {'→'}</p>
               <p className="text-xs text-gray-400 mt-1">Public and private feedback</p>
             </Link>
-            <Link href="/owner/team" className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 hover:border-purple-200 transition-colors">
+            <Link href="/owner/team" className="card hover-lift !p-4 hover:border-purple-200">
               <p className="text-sm font-semibold text-gray-800">Team & Permissions {'→'}</p>
               <p className="text-xs text-gray-400 mt-1">Branch managers and access</p>
             </Link>

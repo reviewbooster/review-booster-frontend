@@ -73,7 +73,7 @@ function GrowthHubPage() {
               </svg>
             }
             title="Refer a Business"
-            description="Refer another business to ReviewBooster"
+            description="Refer another business to GroX"
           />
         )}
         <HubCard

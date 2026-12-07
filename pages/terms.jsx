@@ -5,7 +5,7 @@ export default function Terms() {
     <>
       <SEO
         title="Terms & Conditions"
-        description="Terms and conditions for using ReviewBooster."
+        description="Terms and conditions for using GroX."
         path="/terms"
       />
       <div className="min-h-screen bg-gray-50 py-12 px-4">
@@ -16,12 +16,12 @@ export default function Terms() {
           <div className="prose prose-sm max-w-none text-gray-600 space-y-6">
             <section>
               <h2 className="text-lg font-semibold text-gray-900 mb-2">1. Acceptance of Terms</h2>
-              <p>By accessing or using ReviewBooster, you agree to be bound by these Terms &amp; Conditions.</p>
+              <p>By accessing or using GroX, you agree to be bound by these Terms &amp; Conditions.</p>
             </section>
 
             <section>
               <h2 className="text-lg font-semibold text-gray-900 mb-2">2. Use of Service</h2>
-              <p>ReviewBooster is provided to help businesses collect customer reviews, manage feedback, and run referral programs. You agree to use the service only for lawful purposes.</p>
+              <p>GroX is provided to help businesses collect customer reviews, manage feedback, and run referral programs. You agree to use the service only for lawful purposes.</p>
             </section>
 
             <section>
@@ -36,19 +36,19 @@ export default function Terms() {
 
             <section>
               <h2 className="text-lg font-semibold text-gray-900 mb-2">5. Limitation of Liability</h2>
-              <p>ReviewBooster is provided "as is" without warranties of any kind. We are not liable for indirect or consequential damages arising from your use of the service.</p>
+              <p>GroX is provided "as is" without warranties of any kind. We are not liable for indirect or consequential damages arising from your use of the service.</p>
             </section>
 
             <section>
               <h2 className="text-lg font-semibold text-gray-900 mb-2">6. Changes to These Terms</h2>
-              <p>We may update these Terms from time to time. Continued use of ReviewBooster after changes constitutes acceptance of the revised Terms.</p>
+              <p>We may update these Terms from time to time. Continued use of GroX after changes constitutes acceptance of the revised Terms.</p>
             </section>
 
             <section>
               <h2 className="text-lg font-semibold text-gray-900 mb-2">7. Contact Us</h2>
               <p>If you have questions about these Terms, please contact us at:</p>
               <p className="mt-2">
-                ReviewBooster<br />
+                GroX<br />
                 [Your Business Address]<br />
                 Email: support@adcend.in
               </p>

@@ -6,4 +6,4 @@ Disallow: /pending-approval
 Disallow: /account-rejected
 Disallow: /reset-password
 
-Sitemap: https://reviewbooster.adcend.in/sitemap.xml
+Sitemap: https://grox.adcend.in/sitemap.xml

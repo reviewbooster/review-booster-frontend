@@ -13,12 +13,12 @@ import OwnerSidebar from "./OwnerSidebar";
 
 export default function OwnerDashboardLayout({ children, title, subtitle }) {
   return (
-    <div className="flex min-h-screen bg-gray-50">
+    <div className="flex min-h-screen">
       <OwnerSidebar />
       <main className="flex-1 min-w-0 md:ml-60 px-4 md:px-8 pt-16 pb-24 md:pt-8 md:pb-8 min-h-screen">
         {(title || subtitle) && (
-          <div className="mb-4">
-            {title && <h1 className="text-lg font-bold text-gray-900 truncate">{title}</h1>}
+          <div className="page-header">
+            {title && <h1 className="text-xl md:text-2xl font-extrabold tracking-tight text-gray-900 truncate">{title}</h1>}
             {subtitle && <p className="text-xs text-gray-400 mt-0.5 truncate">{subtitle}</p>}
           </div>
         )}

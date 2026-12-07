@@ -1,6 +1,6 @@
 {
-  "name": "ReviewBooster",
-  "short_name": "ReviewBooster",
+  "name": "GroX",
+  "short_name": "GroX",
   "description": "Collect reviews, resolve feedback, and grow referrals — all in one place.",
   "start_url": "/dashboard",
   "display": "standalone",

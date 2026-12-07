@@ -138,7 +138,7 @@ function AccountSecurityPage() {
           <div className="mb-10">
             <h2 className="text-base font-bold text-gray-900 mb-3">Sign Out</h2>
             <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 flex items-center justify-between">
-              <p className="text-sm text-gray-500">Sign out of your ReviewBooster account on this device.</p>
+              <p className="text-sm text-gray-500">Sign out of your GroX account on this device.</p>
               <button
                 onClick={function() { setShowSignOutConfirm(true); }}
                 className="shrink-0 flex items-center gap-2 px-4 py-2 rounded-xl border border-red-200 text-red-500 hover:bg-red-50 text-sm font-semibold transition-colors"

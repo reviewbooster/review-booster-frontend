@@ -1,8 +1,8 @@
-self.addEventListener('push', function(event) {
+﻿self.addEventListener('push', function(event) {
   var data = {};
   try { data = event.data ? event.data.json() : {}; } catch (e) {}
 
-  var title = data.title || 'ReviewBooster';
+  var title = data.title || 'GroX';
   var options = {
     body: data.body || '',
     icon: '/icon-192.png',

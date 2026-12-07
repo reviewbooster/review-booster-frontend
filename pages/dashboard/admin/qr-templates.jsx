@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import DashboardLayout from '../../../components/DashboardLayout';
 import withAuth from '../../../components/withAuth';
@@ -226,7 +226,7 @@ function QrTemplatesPage() {
 
   return (
     <>
-      <Head><title>QR Templates | ReviewBooster</title></Head>
+      <Head><title>QR Templates | GroX</title></Head>
       <DashboardLayout>
 
         {editTarget && (

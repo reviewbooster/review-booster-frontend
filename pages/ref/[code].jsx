@@ -74,10 +74,10 @@ export default function ReferralLanding() {
   return (
     <>
       <Head>
-        <title>{referral ? ((referral.referrer_name ? referral.referrer_name + " invited you to " : "You are invited to ") + referral.business_name) : "ReviewBooster Referral"}</title>
-        <meta property="og:title" content={referral ? (referral.business_name + " -- Referral Invite") : "ReviewBooster"} />
+        <title>{referral ? ((referral.referrer_name ? referral.referrer_name + " invited you to " : "You are invited to ") + referral.business_name) : "GroX Referral"}</title>
+        <meta property="og:title" content={referral ? (referral.business_name + " -- Referral Invite") : "GroX"} />
         <meta property="og:description" content={referral && referral.offer_text ? referral.offer_text : "Youve been invited -- tap to see your referral code."} />
-        <meta property="og:image" content={referral && referral.logo_url ? referral.logo_url : "https://reviewbooster.adcend.in/og-image.jpg"} />
+        <meta property="og:image" content={referral && referral.logo_url ? referral.logo_url : "https://grox.adcend.in/og-image.jpg"} />
         <meta name="robots" content="noindex, nofollow" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>

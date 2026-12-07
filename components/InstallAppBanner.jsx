@@ -64,7 +64,7 @@ export default function InstallAppBanner() {
       <div className="flex items-center gap-3 min-w-0">
         <span className="text-xl shrink-0">{'\uD83D\uDCF1'}</span>
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-gray-900">Install ReviewBooster</p>
+          <p className="text-sm font-semibold text-gray-900">Install GroX</p>
           {isIOS ? (
             <p className="text-xs text-gray-500">{'Tap the Share icon, then "Add to Home Screen" for quick access.'}</p>
           ) : (

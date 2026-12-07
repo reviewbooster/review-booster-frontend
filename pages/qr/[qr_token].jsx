@@ -1,4 +1,4 @@
-/**
+﻿/**
  * pages/qr/[qr_token].jsx
  *
  * PUBLIC — no auth required.
@@ -33,17 +33,17 @@ export default function QrRedirect() {
   return (
     <>
       <Head>
-        <title>ReviewBooster</title>
+        <title>GroX</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
-      <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-5">
+      <div className="min-h-screen flex flex-col items-center justify-center p-5" style={{ background: 'linear-gradient(135deg,#7C3AED 0%,#4F46E5 100%)' }}>
         {!error ? (
           <div className="flex flex-col items-center gap-4">
-            <div className="w-10 h-10 rounded-full border-4 border-brand-500 border-t-transparent animate-spin" />
-            <p className="text-sm text-gray-400">Loading your review page...</p>
+            <div className="w-10 h-10 rounded-full border-4 border-white/30 border-t-white animate-spin" />
+            <p className="text-sm text-white/70">Loading your review page...</p>
           </div>
         ) : (
-          <div className="text-center max-w-sm">
+          <div className="text-center max-w-sm bg-white rounded-3xl shadow-2xl p-8 animate-scale-in">
             <p className="text-5xl mb-4">{"\uD83D\uDD17"}</p>
             <h1 className="text-xl font-bold text-gray-900 mb-2">Invalid QR Code</h1>
             <p className="text-gray-500 text-sm">{error}</p>

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * pages/dashboard/admin/billing-settings.jsx
  * Super Admin -> Billing Settings, as a real page (it used to be a pop-up
  * inside the Businesses screen): the payment details owners see when they
@@ -83,7 +83,7 @@ function BillingSettingsPage() {
                 </div>
                 <div>
                   <label className="label">UPI Payee Name</label>
-                  <input className="input" placeholder="Adcend / ReviewBooster" value={settings.upi_payee_name}
+                  <input className="input" placeholder="Adcend / GroX" value={settings.upi_payee_name}
                     onChange={function(e) { set('upi_payee_name', e.target.value); }} />
                 </div>
                 <div>

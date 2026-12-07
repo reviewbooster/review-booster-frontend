@@ -1,7 +1,7 @@
-/**
+﻿/**
  * components/OverviewNavShell.jsx
  * Custom nav for the All Locations Overview page only -- NOT the normal
- * ReviewBooster Sidebar. Desktop: a sidebar with just these items. Mobile:
+ * GroX Sidebar. Desktop: a sidebar with just these items. Mobile:
  * a bottom bar with the same items. Tapping an item swaps the content area
  * in place (local state, same URL, no page navigation/redirect) rather
  * than routing to a separate page.

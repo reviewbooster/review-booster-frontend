@@ -1,7 +1,7 @@
-/**
+﻿/**
  * pages/dashboard/refer-a-business.jsx
  * Engine B — owner-facing page for referring other businesses to
- * ReviewBooster. Shows their personal code/link, a running tally, and the
+ * GroX. Shows their personal code/link, a running tally, and the
  * list of businesses they've referred (with credit status). Nothing here
  * is automatic — the "credited" flag is only ever set by a super_admin.
  */
@@ -50,7 +50,7 @@ function ReferABusinessPage() {
 
   function handleShare() {
     if (typeof navigator !== 'undefined' && navigator.share) {
-      navigator.share({ title: 'Join ReviewBooster', url: joinUrl }).catch(function() {});
+      navigator.share({ title: 'Join GroX', url: joinUrl }).catch(function() {});
     } else {
       handleCopy();
     }
@@ -60,7 +60,7 @@ function ReferABusinessPage() {
     <DashboardLayout>
       <div className="page-header">
         <h1 className="page-title">Refer a Business</h1>
-        <p className="page-subtitle">Know another business owner who'd like ReviewBooster? Send them your link.</p>
+        <p className="page-subtitle">Know another business owner who'd like GroX? Send them your link.</p>
       </div>
 
       {locked && <div className="mb-5"><PlanLockedPanel message={locked.message} locked={locked.locked} /></div>}

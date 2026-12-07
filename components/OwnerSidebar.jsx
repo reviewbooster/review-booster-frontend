@@ -1,4 +1,4 @@
-/**
+﻿/**
  * components/OwnerSidebar.jsx
  *
  * Phase 2 (Owner Dashboard & Multi-Location spec, section 4): the Owner
@@ -159,7 +159,7 @@ export default function OwnerSidebar() {
 
   // Goes to the mandatory branch selector, never straight to /dashboard
   // (spec section 3: "Every switch from Owner Dashboard back to normal
-  // Review Booster must display a branch selector. Never silently open
+  // GroX must display a branch selector. Never silently open
   // the last-used branch or a default branch.")
   function goSwitchToBranch() {
     setMoreOpen(false);
@@ -173,7 +173,7 @@ export default function OwnerSidebar() {
       <aside className="hidden md:flex fixed inset-y-0 left-0 w-60 bg-white border-r border-gray-100 flex-col z-30">
         <div className="px-6 py-5 border-b border-gray-100">
           <div className="flex flex-col items-start gap-1.5">
-            <img src="/logo-lockup.png" alt="ReviewBooster" className="h-8 w-auto -ml-5 pointer-events-none" />
+            <img src="/logo-lockup.png" alt="GroX" className="h-8 w-auto pointer-events-none" />
             <span className="inline-flex items-center px-1.5 py-1 rounded-md border border-purple-200 bg-purple-50 text-purple-700 text-[9px] font-bold uppercase tracking-wide leading-none">
               Owner Dashboard
             </span>
@@ -264,7 +264,7 @@ export default function OwnerSidebar() {
       {/* -------- MOBILE TOP BAR -------- */}
       <div className="flex md:hidden fixed top-0 left-0 right-0 h-14 bg-white/85 backdrop-blur-xl border-b border-gray-100 z-30 items-center justify-between px-4">
         <div className="flex items-center gap-2 min-w-0">
-          <img src="/logo-lockup.png" alt="ReviewBooster" className="h-7 w-auto -ml-4 pointer-events-none" />
+          <img src="/logo-lockup.png" alt="GroX" className="h-7 w-auto pointer-events-none" />
           <span className="inline-flex items-center px-1.5 py-1 rounded-md border border-purple-200 bg-purple-50 text-purple-700 text-[9px] font-bold uppercase tracking-wide leading-none">
             Owner
           </span>

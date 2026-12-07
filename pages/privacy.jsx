@@ -5,7 +5,7 @@ export default function Privacy() {
     <>
       <SEO
         title="Privacy Policy"
-        description="How ReviewBooster collects, uses, and protects your data."
+        description="How GroX collects, uses, and protects your data."
         path="/privacy"
       />
       <div className="min-h-screen bg-gray-50 py-12 px-4">
@@ -16,7 +16,7 @@ export default function Privacy() {
           <div className="prose prose-sm max-w-none text-gray-600 space-y-6">
             <section>
               <h2 className="text-lg font-semibold text-gray-900 mb-2">1. Information We Collect</h2>
-              <p>We collect information you provide directly to us, such as your name, email address, business details, and customer review data, when you register for or use ReviewBooster.</p>
+              <p>We collect information you provide directly to us, such as your name, email address, business details, and customer review data, when you register for or use GroX.</p>
             </section>
 
             <section>
@@ -26,7 +26,7 @@ export default function Privacy() {
 
             <section>
               <h2 className="text-lg font-semibold text-gray-900 mb-2">3. Data Sharing</h2>
-              <p>We do not sell your personal data. We may share information with service providers who help us operate ReviewBooster, or when required by law.</p>
+              <p>We do not sell your personal data. We may share information with service providers who help us operate GroX, or when required by law.</p>
             </section>
 
             <section>
@@ -43,7 +43,7 @@ export default function Privacy() {
               <h2 className="text-lg font-semibold text-gray-900 mb-2">6. Contact Us</h2>
               <p>If you have questions about this Privacy Policy, please contact us at:</p>
               <p className="mt-2">
-                ReviewBooster<br />
+                GroX<br />
                 [Your Business Address]<br />
                 Email: support@adcend.in
               </p>

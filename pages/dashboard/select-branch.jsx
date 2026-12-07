@@ -1,9 +1,9 @@
-/**
+﻿/**
  * pages/dashboard/select-branch.jsx
  *
  * Phase 2 -- the mandatory branch selector (spec section 3, called out as
  * a "Mandatory branch selection" non-negotiable behavior):
- *   "Every switch from Owner Dashboard back to normal Review Booster must
+ *   "Every switch from Owner Dashboard back to normal GroX must
  *    display a branch selector. Never silently open the last-used branch
  *    or a default branch."
  *

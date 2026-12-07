@@ -1,12 +1,12 @@
 ﻿import Head from 'next/head';
 
-const SITE_URL = 'https://reviewbooster.adcend.in';
-const DEFAULT_TITLE = 'ReviewBooster — Collect Reviews & Grow Referrals';
+const SITE_URL = 'https://grox.adcend.in';
+const DEFAULT_TITLE = 'GroX — Collect Reviews & Grow Referrals';
 const DEFAULT_DESCRIPTION = 'Collect reviews, resolve feedback, and grow referrals — all in one place.';
 const DEFAULT_OG_IMAGE = SITE_URL + '/og-image.jpg';
 
 export default function SEO({ title, description, path, noindex }) {
-  const fullTitle = title ? (title + ' | ReviewBooster') : DEFAULT_TITLE;
+  const fullTitle = title ? (title + ' | GroX') : DEFAULT_TITLE;
   const desc = description || DEFAULT_DESCRIPTION;
   const url = path ? (SITE_URL + path) : SITE_URL;
 

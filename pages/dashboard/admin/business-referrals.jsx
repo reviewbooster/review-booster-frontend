@@ -1,4 +1,4 @@
-/**
+﻿/**
  * pages/dashboard/admin/business-referrals.jsx
  * Super Admin -> Business Referrals (Engine B), as a real page (it used to be
  * a pop-up inside the Businesses screen): the reward settings for businesses
@@ -166,7 +166,7 @@ function BusinessReferralsPage() {
           </button>
         </div>
         <p className="text-xs text-gray-400 mb-1">
-          Businesses that refer other businesses to ReviewBooster (Engine B): what they earn, and the referrals waiting to be credited.
+          Businesses that refer other businesses to GroX (Engine B): what they earn, and the referrals waiting to be credited.
         </p>
         {!loading && settings.referrer_reward_text && (
           <p className="text-xs text-gray-400 mb-5">{settings.referrer_reward_text}</p>
