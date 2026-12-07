@@ -808,7 +808,7 @@ function CustomersPage() {
     var fmt = format || 'csv';
     setExportLoading(true);
     try {
-      var res = await api.get('/customers/export?format=' + fmt, { responseType: 'blob' });
+      var res = await api.get('/customers/export?format=' + fmt + (user?.active_location_id ? '&location_id=' + user.active_location_id : ''), { responseType: 'blob' });
       var url = URL.createObjectURL(res.data);
       var a = document.createElement('a');
       a.href = url;
@@ -832,16 +832,17 @@ function CustomersPage() {
   };
 
   const refreshCounts = useCallback(() => {
+    const locQ = user?.active_location_id ? '&location_id=' + user.active_location_id : '';
     Promise.all([
-      api.get('/customers?limit=1'),
-      api.get('/customers?limit=1&tag=vip'),
-      api.get('/customers?limit=1&due_followup=true'),
-      api.get('/customers?limit=1&status=inactive'),
+      api.get('/customers?limit=1' + locQ),
+      api.get('/customers?limit=1&tag=vip' + locQ),
+      api.get('/customers?limit=1&due_followup=true' + locQ),
+      api.get('/customers?limit=1&status=inactive' + locQ),
     ]).then(([a, b, c, d]) => {
       setTabCounts({ all: a.data.total || 0, vip: b.data.total || 0, followup: c.data.total || 0, inactive: d.data.total || 0 });
       setCountsReady(true);
     }).catch(() => { setCountsReady(true); });
-  }, []);
+  }, [user]);
 
   useEffect(() => { refreshCounts(); }, [refreshCounts]);
 
@@ -864,6 +865,7 @@ function CustomersPage() {
       if (activeTab !== 'all') params.set('status', activeTab);
       if (tagFilter)           params.set('tag', tagFilter);
       if (followupFilter)      params.set('due_followup', 'true');
+      if (user?.active_location_id) params.set('location_id', user.active_location_id);
       const { data } = await api.get('/customers?' + params.toString());
       if (thisRequestId !== loadRequestId.current) return; // a newer request has already fired -- discard this stale response
       setCustomers(data.data ?? []);
@@ -873,7 +875,7 @@ function CustomersPage() {
     } finally {
       if (thisRequestId === loadRequestId.current) setLoading(false);
     }
-  }, [page, search, activeTab, sort, tagFilter, followupFilter]);
+  }, [page, search, activeTab, sort, tagFilter, followupFilter, user]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -891,7 +893,7 @@ function CustomersPage() {
     if (customTagsLoaded) return;
     setCustomTagsLoading(true);
     try {
-      const { data } = await api.get('/customers/tags');
+      const { data } = await api.get('/customers/tags' + (user?.active_location_id ? '?location_id=' + user.active_location_id : ''));
       setCustomTags(data.data || []);
     } catch {
       setCustomTags([]);
