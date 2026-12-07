@@ -33,7 +33,12 @@ function HubCard({ id, href, icon, title, description }) {
 function SettingsHubPage() {
   const { user } = useAuth();
   const canSeeTeam = user?.role === 'owner' || user?.role === 'branch_manager';
-  const canManageLocations = user?.role === 'owner';
+  // Once the business is already multi-location, this is handled from
+  // the Owner Dashboard's own Locations nav instead -- showing it here
+  // too would be a redundant/duplicate entry point. Single-location
+  // owners still see it here, since it's their only way to add that
+  // first second branch and go multi-location in the first place.
+  const canManageLocations = user?.role === 'owner' && !user?.multi_location;
 
   useEffect(function() {
     setTimeout(function() {
