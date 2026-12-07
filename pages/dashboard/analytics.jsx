@@ -15,6 +15,7 @@ import DashboardLayout from '../../components/DashboardLayout';
 import withAuth from '../../components/withAuth';
 import api from '../../lib/api';
 import PlanLockedPanel from '../../components/PlanLockedPanel';
+import { useAuth } from '../../context/AuthContext';
 
 const PERIOD_OPTIONS = [
   { days: 7,  label: 'Last 7 days' },
@@ -105,6 +106,7 @@ function DashboardPage() {
   const [exporting,     setExporting]     = useState(false);
   const dropdownRef  = useRef(null);
   const firstLoadRef = useRef(true);
+  const { user } = useAuth();
 
   useEffect(function() {
     setTimeout(function() {
@@ -144,9 +146,10 @@ function DashboardPage() {
           : 'days=' + selectedDays;
         // Independent requests: a locked trend chart must not take the free
         // summary stats down with it.
+        const locQ = user?.active_location_id ? '&location_id=' + user.active_location_id : '';
         const [sumR, chartR] = await Promise.allSettled([
-          api.get('/analytics/summary?' + query),
-          api.get('/analytics/reviews-over-time?' + query),
+          api.get('/analytics/summary?' + query + locQ),
+          api.get('/analytics/reviews-over-time?' + query + locQ),
         ]);
         if (sumR.status === 'fulfilled') {
           setSummary(sumR.value.data.data);
@@ -170,7 +173,7 @@ function DashboardPage() {
       }
     };
     load();
-  }, [selectedDays, dateMode, rangeStart, rangeEnd]);
+  }, [selectedDays, dateMode, rangeStart, rangeEnd, user]);
 
   // Top Feedback Topics -- /reviews/theme-summary only supports ?days=N (no
   // custom start/end range yet), so a custom range uses its equivalent
@@ -179,10 +182,10 @@ function DashboardPage() {
     const effDays = dateMode === 'range' && rangeStart && rangeEnd
       ? Math.max(1, Math.round((new Date(rangeEnd) - new Date(rangeStart)) / 86400000) + 1)
       : selectedDays;
-    api.get('/reviews/theme-summary?days=' + effDays)
+    api.get('/reviews/theme-summary?days=' + effDays + (user?.active_location_id ? '&location_id=' + user.active_location_id : ''))
       .then((res) => setThemeSummary(res.data.data))
       .catch(() => {});
-  }, [selectedDays, dateMode, rangeStart, rangeEnd]);
+  }, [selectedDays, dateMode, rangeStart, rangeEnd, user]);
 
   if (loading) return <DashboardSkeleton />;
 

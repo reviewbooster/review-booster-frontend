@@ -11,6 +11,7 @@ import DashboardLayout from '../../components/DashboardLayout';
 import withAuth from '../../components/withAuth';
 import InfoButton from '../../components/InfoButton';
 import api from '../../lib/api';
+import { useAuth } from '../../context/AuthContext';
 
 function HubCard({ href, icon, title, description, badge }) {
   return (
@@ -38,13 +39,14 @@ function HubCard({ href, icon, title, description, badge }) {
 }
 
 function ReviewsHubPage() {
+  const { user } = useAuth();
   const [unresolvedCount, setUnresolvedCount] = useState(0);
 
   useEffect(() => {
-    api.get('/reviews/private?page=1&limit=1')
+    api.get('/reviews/private?page=1&limit=1' + (user?.active_location_id ? '&location_id=' + user.active_location_id : ''))
       .then((res) => setUnresolvedCount(res.data?.totalUnresolved ?? 0))
       .catch(() => { /* silent */ });
-  }, []);
+  }, [user]);
 
   return (
     <DashboardLayout>

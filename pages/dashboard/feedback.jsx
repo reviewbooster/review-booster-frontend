@@ -714,16 +714,17 @@ function FeedbackPage() {
   const today = new Date().toISOString().slice(0, 10);
 
   useEffect(function() {
-    api.get('/reviews/theme-summary?days=30').then(function(res) {
+    api.get('/reviews/theme-summary?days=30' + (user?.active_location_id ? '&location_id=' + user.active_location_id : '')).then(function(res) {
       setThemeSummary(res.data && res.data.data ? res.data.data : null);
     }).catch(function() {});
-  }, []);
+  }, [user]);
 
   useEffect(function() {
+    var locQ = user?.active_location_id ? '&location_id=' + user.active_location_id : '';
     Promise.all([
-      api.get('/reviews/private?limit=1&is_resolved=false&stage=new'),
-      api.get('/reviews/private?limit=1&is_resolved=false&stage=in_progress'),
-      api.get('/reviews/private?limit=1&is_resolved=true'),
+      api.get('/reviews/private?limit=1&is_resolved=false&stage=new' + locQ),
+      api.get('/reviews/private?limit=1&is_resolved=false&stage=in_progress' + locQ),
+      api.get('/reviews/private?limit=1&is_resolved=true' + locQ),
     ]).then(function(results) {
       setCounts({
         new:         results[0].data.total || 0,
@@ -732,13 +733,13 @@ function FeedbackPage() {
       });
       setCountsReady(true);
     }).catch(function() { setCountsReady(true); });
-  }, []);
+  }, [user]);
 
   useEffect(function() {
-    api.get('/reviews/tags').then(function(res) {
+    api.get('/reviews/tags' + (user?.active_location_id ? '?location_id=' + user.active_location_id : '')).then(function(res) {
       setTagOptions(res.data && res.data.data ? res.data.data : []);
     }).catch(function() {});
-  }, []);
+  }, [user]);
 
   useEffect(function() {
     function handler(e) {
@@ -763,8 +764,9 @@ function FeedbackPage() {
       params.set('start_date', r.start);
       params.set('end_date', r.end);
     }
+    if (user?.active_location_id) params.set('location_id', user.active_location_id);
     return params;
-  }, [filter, search, dateMode, selectedDays, rangeStart, rangeEnd]);
+  }, [filter, search, dateMode, selectedDays, rangeStart, rangeEnd, user]);
 
   var handleExport = async function(format) {
     setExportLoading(true);

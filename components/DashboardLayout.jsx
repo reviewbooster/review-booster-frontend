@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import Sidebar from "./Sidebar";
 import InstallAppBanner from './InstallAppBanner';
@@ -21,7 +21,7 @@ export default function DashboardLayout({ children, title, subtitle, showBack = 
           const { data } = await api.get("/business/reset-requests");
           setResetRequestCount((data.data ?? []).length);
         } else {
-          const { data } = await api.get("/reviews/private?page=1&limit=1");
+          const { data } = await api.get("/reviews/private?page=1&limit=1" + (user?.active_location_id ? '&location_id=' + user.active_location_id : ''));
           setUnresolvedCount(data.totalUnresolved ?? 0);
         }
       } catch {

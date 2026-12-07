@@ -569,7 +569,7 @@ export default function Sidebar({ unresolvedCount = 0, resetRequestCount = 0 }) 
             </button>
             {dropdownOpen && (
               <div className="absolute bottom-full left-0 right-0 mb-1 bg-white border border-gray-100 rounded-xl shadow-xl overflow-hidden z-50">
-                {user?.role === "owner" && (
+                {user?.role === "owner" && user?.multi_location && (
                   <>
                     <button
                       onClick={goToOwnerDashboard}
@@ -643,7 +643,7 @@ export default function Sidebar({ unresolvedCount = 0, resetRequestCount = 0 }) 
                   <p className="text-gray-900 text-sm font-semibold truncate">{user?.name}</p>
                   <p className="text-gray-400 text-xs capitalize mt-0.5">{user?.role}{planMenuText(planInfo) ? " · " + planMenuText(planInfo) : ""}</p>
                 </div>
-                {user?.role === "owner" && (
+                {user?.role === "owner" && user?.multi_location && (
                   <>
                     <button
                       onClick={goToOwnerDashboard}

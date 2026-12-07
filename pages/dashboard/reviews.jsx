@@ -253,8 +253,9 @@ function ReviewsPage() {
       params.set('start_date', bounds.start_date);
       params.set('end_date', bounds.end_date);
     }
+    if (user?.active_location_id) params.set('location_id', user.active_location_id);
     return params;
-  }, [filter, search, getDateBounds]);
+  }, [filter, search, getDateBounds, user]);
 
   // Close dropdowns on outside click
   useEffect(function() {
