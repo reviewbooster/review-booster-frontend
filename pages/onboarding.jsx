@@ -40,7 +40,7 @@ function StepDots({ current }) {
           <span
             key={n}
             className={'h-2 rounded-full transition-all ' +
-              (n === current ? 'w-6 bg-purple-600' : n < current ? 'w-2 bg-purple-600/50' : 'w-2 bg-white/15')}
+              (n === current ? 'w-6 bg-brand-500' : n < current ? 'w-2 bg-brand-500/50' : 'w-2 bg-white/15')}
           />
         );
       })}
@@ -198,19 +198,22 @@ export default function OnboardingPage() {
   if (authLoading || pageLoading) return null;
 
   return (
-    <div className="min-h-screen bg-sidebar flex items-start sm:items-center justify-center p-4 py-8">
+    <div className="min-h-screen bg-sidebar flex items-start sm:items-center justify-center p-4 py-8 relative overflow-hidden">
       <SEO title="Set Up Your Business" description="Finish setting up your GroX account." path="/onboarding" />
 
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-purple-600/10 rounded-full blur-3xl" />
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-purple-600/5 rounded-full blur-3xl" />
-      </div>
+      {/* Full-page background */}
+      <img
+        src="/login-background.jpg"
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+      <div className="absolute inset-0 bg-black/55" />
 
       <div className="relative w-full max-w-sm">
 
         {step !== 'complete' && <StepDots current={STEP_NUMBERS[step]} />}
 
-        <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8">
+        <div className="bg-[#14102b]/80 backdrop-blur-xl border border-white/15 rounded-2xl p-8 shadow-2xl shadow-black/50">
 
           {error && (
             <div className="mb-5 p-3.5 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-start gap-2">
@@ -264,30 +267,32 @@ export default function OnboardingPage() {
 
                 <div>
                   <label className="block text-sm font-semibold text-white/70 mb-1.5">Business Photo</label>
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-full bg-purple-600/10 flex items-center justify-center overflow-hidden shrink-0">
+                  <div className="flex items-start gap-3">
+                    <div className="w-12 h-12 rounded-full bg-brand-500/10 flex items-center justify-center overflow-hidden shrink-0">
                       {logoUrl ? (
                         <img src={logoUrl} alt="Business logo" className="w-full h-full object-cover" />
                       ) : (
-                        <span className="text-purple-600">
+                        <span className="text-brand-500">
                           <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14M14 8h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                           </svg>
                         </span>
                       )}
                     </div>
-                    <label className="inline-block bg-white/10 hover:bg-white/15 text-white/70 text-xs font-semibold px-3.5 py-2.5 rounded-lg cursor-pointer transition-colors">
-                      {logoUploading ? 'Uploading...' : 'Add Photo'}
-                      <input type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={handleLogoChange} disabled={logoUploading} />
-                    </label>
-                    <span className="text-white/25 text-[11px]">Show your business to customers</span>
+                    <div className="flex-1 min-w-0">
+                      <label className="inline-block bg-white/10 hover:bg-white/15 text-white/70 text-xs font-semibold px-3.5 py-2.5 rounded-lg cursor-pointer transition-colors">
+                        {logoUploading ? 'Uploading...' : 'Add Photo'}
+                        <input type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={handleLogoChange} disabled={logoUploading} />
+                      </label>
+                      <p className="text-white/25 text-[11px] mt-1.5 leading-snug">Show your business to customers</p>
+                    </div>
                   </div>
                 </div>
 
                 <button
                   type="submit"
                   disabled={saving}
-                  className="w-full py-3 rounded-xl bg-purple-600 text-white font-bold text-sm hover:bg-purple-700 active:scale-[0.98] transition-all duration-150 disabled:opacity-50 mt-2"
+                  className="w-full py-3 rounded-xl bg-gradient-to-b from-brand-500 to-brand-600 shadow-glow-sm hover:shadow-glow hover:-translate-y-px text-white font-bold text-sm active:scale-[0.98] transition-all duration-200 disabled:opacity-50 mt-2"
                 >
                   {saving ? 'Saving...' : 'Next'}
                 </button>
@@ -321,13 +326,13 @@ export default function OnboardingPage() {
                 <button
                   type="button"
                   onClick={function() { setShowGoogleHelp(!showGoogleHelp); }}
-                  className="text-xs font-semibold text-purple-600/80 hover:text-purple-600 inline-flex items-center gap-1"
+                  className="text-xs font-semibold text-brand-500/80 hover:text-brand-500 inline-flex items-center gap-1"
                 >
                   {showGoogleHelp ? '\u2212' : '+'} How to find your link?
                 </button>
                 {showGoogleHelp && (
                   <div className="bg-white/5 rounded-xl p-3.5 text-xs text-white/50 space-y-1.5">
-                    <p>{'1. Go to '}<a href="https://business.google.com" target="_blank" rel="noopener noreferrer" className="text-purple-600/80 underline">business.google.com</a>{' and sign in.'}</p>
+                    <p>{'1. Go to '}<a href="https://business.google.com" target="_blank" rel="noopener noreferrer" className="text-brand-500/80 underline">business.google.com</a>{' and sign in.'}</p>
                     <p>{'2. Select your business, then look for "Get more reviews" or "Ask for reviews".'}</p>
                     <p>{'3. Copy the link Google shows you, and paste it above.'}</p>
                   </div>
@@ -336,7 +341,7 @@ export default function OnboardingPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="w-full py-3 rounded-xl bg-purple-600 text-white font-bold text-sm hover:bg-purple-700 active:scale-[0.98] transition-all duration-150 disabled:opacity-50 mt-2"
+                  className="w-full py-3 rounded-xl bg-gradient-to-b from-brand-500 to-brand-600 shadow-glow-sm hover:shadow-glow hover:-translate-y-px text-white font-bold text-sm active:scale-[0.98] transition-all duration-200 disabled:opacity-50 mt-2"
                 >
                   {saving ? 'Saving...' : 'Next'}
                 </button>
@@ -373,15 +378,15 @@ export default function OnboardingPage() {
                   <p className="text-white/70 text-xs font-semibold mb-2">Where do I find these?</p>
                   <ol className="space-y-1.5 mb-3">
                     <li className="flex items-start gap-2 text-xs text-white/50">
-                      <span className="w-4 h-4 rounded-full bg-purple-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                      <span className="w-4 h-4 rounded-full bg-brand-500 text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
                       Open Google Maps or Google Search.
                     </li>
                     <li className="flex items-start gap-2 text-xs text-white/50">
-                      <span className="w-4 h-4 rounded-full bg-purple-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                      <span className="w-4 h-4 rounded-full bg-brand-500 text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
                       Search for your business name.
                     </li>
                     <li className="flex items-start gap-2 text-xs text-white/50">
-                      <span className="w-4 h-4 rounded-full bg-purple-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                      <span className="w-4 h-4 rounded-full bg-brand-500 text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
                       <span>On your business profile, you'll see your rating (e.g. 4.3) and total reviews (e.g. 182).</span>
                     </li>
                   </ol>
@@ -428,7 +433,7 @@ export default function OnboardingPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="w-full py-3 rounded-xl bg-purple-600 text-white font-bold text-sm hover:bg-purple-700 active:scale-[0.98] transition-all duration-150 disabled:opacity-50 mt-2"
+                  className="w-full py-3 rounded-xl bg-gradient-to-b from-brand-500 to-brand-600 shadow-glow-sm hover:shadow-glow hover:-translate-y-px text-white font-bold text-sm active:scale-[0.98] transition-all duration-200 disabled:opacity-50 mt-2"
                 >
                   {saving ? 'Saving...' : 'Next'}
                 </button>
@@ -438,7 +443,7 @@ export default function OnboardingPage() {
 
           {step === 'complete' && (
             <div className="text-center py-2">
-              <div className="w-16 h-16 rounded-full bg-purple-600 flex items-center justify-center mx-auto mb-5">
+              <div className="w-16 h-16 rounded-full bg-gradient-to-b from-brand-500 to-brand-600 shadow-glow flex items-center justify-center mx-auto mb-5">
                 <svg width="28" height="28" fill="none" stroke="white" strokeWidth="2.5" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
@@ -450,7 +455,7 @@ export default function OnboardingPage() {
               <button
                 onClick={handleComplete}
                 disabled={saving}
-                className="w-full py-3 rounded-xl bg-purple-600 text-white font-bold text-sm hover:bg-purple-700 active:scale-[0.98] transition-all duration-150 disabled:opacity-50"
+                className="w-full py-3 rounded-xl bg-gradient-to-b from-brand-500 to-brand-600 shadow-glow-sm hover:shadow-glow hover:-translate-y-px text-white font-bold text-sm active:scale-[0.98] transition-all duration-200 disabled:opacity-50"
               >
                 {saving ? 'Loading...' : 'Go to Dashboard'}
               </button>

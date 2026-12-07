@@ -279,7 +279,7 @@ export default function LoginPage() {
   if (isLoading || isAuthenticated) return null;
 
   return (
-    <div className="min-h-screen bg-sidebar flex items-center justify-center p-4">
+    <div className="min-h-screen bg-sidebar flex items-center justify-center p-4 relative overflow-hidden">
       <SEO title="Log In" description="Log in to your GroX dashboard to manage reviews, feedback, and referrals." path="/login" />
 
       <style jsx>{`
@@ -294,11 +294,13 @@ export default function LoginPage() {
 
       <HelpButton />
 
-      {/* Background pattern */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-brand-500/20 rounded-full blur-3xl animate-float" />
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl animate-float" />
-      </div>
+      {/* Full-page background */}
+      <img
+        src="/login-background.jpg"
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover"
+      />
+      <div className="absolute inset-0 bg-black/55" />
 
       <div className="relative w-full max-w-sm animate-slide-up">
 
@@ -314,7 +316,7 @@ export default function LoginPage() {
         </div>
 
         {/* Card */}
-        <div className="bg-white/[0.06] backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-2xl shadow-black/30">
+        <div className="bg-[#14102b]/80 backdrop-blur-xl border border-white/15 rounded-2xl p-8 shadow-2xl shadow-black/50">
 
           {router.query.reason === 'suspended' && !error && (
             <div className="mb-5 p-3.5 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-start gap-2">
