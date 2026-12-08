@@ -38,6 +38,7 @@ function examplesFor(businessType) {
 }
 
 function RedeemCard() {
+  const { user } = useAuth();
   const [code,        setCode]        = useState('');
   const [lookupState, setLookupState] = useState('idle'); // idle | loading | found | notfound
   const [lookup,      setLookup]      = useState(null);
@@ -85,6 +86,10 @@ function RedeemCard() {
         email: email.trim() || null,
         redeemed_by: redeemedBy,
       };
+      // Only sent when this owner has an active branch selected (multi-location
+      // businesses) -- single-location businesses have no picker and the
+      // backend auto-resolves their one location on its own.
+      if (user?.active_location_id) payload.location_id = user.active_location_id;
       var res = await api.post('/referrals/redeem', payload);
       setResult(res.data.data);
     } catch (err) {
