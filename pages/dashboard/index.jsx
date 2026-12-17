@@ -1,4 +1,4 @@
-﻿/**
+/**
  * pages/dashboard/index.jsx
  * Dashboard -- Phase 2 redesign, mobile + desktop responsive.
  * Session 17 -- trend indicators (% vs last month), View All colour fix.
@@ -97,10 +97,10 @@ function AvgCard({ summary, mtd, mobile }) {
         : 'linear-gradient(145deg,#DC2626 0%,#B91C1C 100%)';
 
   const cardStyle = { background: gradient };
-  if (mobile) cardStyle.height = '160px';
+  if (mobile) cardStyle.minHeight = '160px';
 
   return (
-    <div className="rounded-2xl p-4 text-white flex flex-col justify-between" style={cardStyle}>
+    <div className="rounded-2xl p-4 text-white flex flex-col justify-between gap-2" style={cardStyle}>
       <div>
         <div className="flex items-center justify-between mb-2.5">
           <span style={{ fontSize: '11px', fontWeight: 500, opacity: 0.85 }}>Average Rating</span>
