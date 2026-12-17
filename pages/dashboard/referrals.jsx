@@ -1,4 +1,4 @@
-﻿/**
+/**
  * pages/dashboard/referrals.jsx
  * "Redeem a Referral" â€” the only place referral attribution actually
  * happens. Staff type the code a walk-in customer shows them, confirm who
@@ -13,7 +13,7 @@ import api from '../../lib/api';
 import { useAuth } from '../../context/AuthContext';
 import StaffPicker from '../../components/StaffPicker';
 
-const AVATAR_COLORS = ['#3B82F6', '#10B981', '#F59E0B', '#8B5CF6', '#0EA5E9'];
+const AVATAR_COLORS = ['#702CEB', '#8B4AEF', '#A78BFA', '#6D28D9', '#B79CF7'];
 function avatarBg(idx) { return AVATAR_COLORS[idx % AVATAR_COLORS.length]; }
 
 // Example placeholders shown in Settings, tailored to the business's own
@@ -99,25 +99,31 @@ function RedeemCard() {
     }
   };
 
+  var inputBase = 'rounded-xl px-4 py-3 text-sm outline-none border border-transparent focus:bg-white focus:border-purple-400 focus:ring-4 focus:ring-purple-200/60 transition-all duration-200 placeholder-purple-300';
+  var inputStyle = { backgroundColor: RB.lav, color: RB.text };
+  var primaryBtnStyle = { backgroundColor: RB.primary, boxShadow: '0 8px 18px -8px rgba(112,44,235,0.6)' };
+
   if (result) {
     return (
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 mb-4 text-center">
-        <p className="text-4xl mb-2">{'\uD83C\uDF89'}</p>
-        <p className="text-sm font-bold text-gray-900 mb-1">{name} added as a new customer!</p>
-        <p className="text-xs text-gray-500 mb-4">
+      <div className="p-5 mb-4 text-center" style={CARD_STYLE}>
+        <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl" style={{ backgroundColor: '#EFE6FF' }}>
+          <RbIcon name="gift" size={26} />
+        </div>
+        <p className="text-base font-extrabold mb-1" style={{ color: RB.text }}>{name} added as a new customer!</p>
+        <p className="text-xs mb-4" style={{ color: RB.muted }}>
           {lookup.referrer_name + ' now has ' + result.redeemed_count + ' verified referral' + (result.redeemed_count === 1 ? '' : 's') + '.'}
         </p>
         {result.reward_just_earned && (
-          <div className="rounded-xl p-3 mb-4" style={{ backgroundColor: '#FEF3C7' }}>
-            <p className="text-xs font-semibold" style={{ color: '#92400E' }}>
+          <div className="rounded-xl p-3 mb-4" style={{ backgroundColor: '#F1E9FF' }}>
+            <p className="text-xs font-semibold" style={{ color: RB.primary }}>
               {'\uD83C\uDF81 ' + lookup.referrer_name + ' just earned a reward! Check the list below.'}
             </p>
           </div>
         )}
         <button
           onClick={resetAll}
-          className="px-5 py-2.5 rounded-xl text-white text-sm font-semibold transition-opacity hover:opacity-90"
-          style={{ backgroundColor: '#7C3AED' }}
+          className="px-5 py-2.5 rounded-xl text-white text-sm font-semibold transition-all duration-200 hover:-translate-y-px active:scale-[0.97]"
+          style={primaryBtnStyle}
         >
           Redeem Another
         </button>
@@ -126,9 +132,16 @@ function RedeemCard() {
   }
 
   return (
-    <div id="tour-referral-redeem" className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 mb-4">
-      <h2 className="text-sm font-bold text-gray-900 mb-1">Redeem a Referral</h2>
-      <p className="text-xs text-gray-400 mb-4">Enter the code the customer shows you at checkout.</p>
+    <div id="tour-referral-redeem" className="p-5 mb-4" style={CARD_STYLE}>
+      <div className="flex items-center gap-3.5 mb-4">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl" style={{ backgroundColor: '#EFE6FF' }}>
+          <RbIcon name="tag" size={24} />
+        </div>
+        <div className="min-w-0">
+          <h2 className="text-base font-extrabold leading-tight" style={{ color: RB.text }}>Redeem a Referral</h2>
+          <p className="text-xs mt-0.5" style={{ color: RB.muted }}>Enter the code the customer shows you at checkout.</p>
+        </div>
+      </div>
 
       {lookupState !== 'found' && (
         <form onSubmit={handleLookup} className="flex gap-2 mb-2">
@@ -137,13 +150,14 @@ function RedeemCard() {
             onChange={function (e) { setCode(e.target.value.toUpperCase()); }}
             placeholder="e.g. 7K4P2X"
             maxLength={20}
-            className="flex-1 bg-gray-100 rounded-xl px-4 py-3 text-sm font-mono tracking-widest text-center text-gray-800 placeholder-gray-400 outline-none focus:ring-2 focus:ring-purple-200 uppercase"
+            className={inputBase + ' flex-1 min-w-0 font-mono tracking-widest text-center uppercase'}
+            style={inputStyle}
           />
           <button
             type="submit"
             disabled={lookupState === 'loading' || !code.trim()}
-            className="px-5 py-3 rounded-xl text-white text-sm font-semibold transition-opacity hover:opacity-90 disabled:opacity-50"
-            style={{ backgroundColor: '#7C3AED' }}
+            className="shrink-0 px-5 py-3 rounded-xl text-white text-sm font-semibold transition-all duration-200 hover:-translate-y-px active:scale-[0.97] disabled:opacity-50"
+            style={primaryBtnStyle}
           >
             {lookupState === 'loading' ? '\u2026' : 'Look Up'}
           </button>
@@ -156,18 +170,18 @@ function RedeemCard() {
 
       {lookupState === 'found' && lookup && (
         <>
-          <div className="flex items-center gap-3 bg-purple-50 rounded-xl px-4 py-3 mb-4">
+          <div className="flex items-center gap-3 rounded-xl px-4 py-3 mb-4" style={{ backgroundColor: RB.lav }}>
             <div
               className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-xs shrink-0"
-              style={{ backgroundColor: '#7C3AED' }}
+              style={{ backgroundColor: RB.primary }}
             >
               {lookup.referrer_name.charAt(0).toUpperCase()}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs text-gray-500">Referred by</p>
-              <p className="text-sm font-semibold text-gray-900 truncate">{lookup.referrer_name}</p>
+              <p className="text-xs" style={{ color: RB.muted }}>Referred by</p>
+              <p className="text-sm font-semibold truncate" style={{ color: RB.text }}>{lookup.referrer_name}</p>
             </div>
-            <span className="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white text-purple-600 shrink-0">
+            <span className="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white shrink-0" style={{ color: RB.primary }}>
               {lookup.redeemed_count + ' so far'}
             </span>
           </div>
@@ -182,14 +196,16 @@ function RedeemCard() {
                 placeholder="New customer's name"
                 value={name}
                 onChange={function (e) { setName(e.target.value); }}
-                className="w-full bg-gray-100 rounded-xl px-4 py-3 text-sm text-gray-700 placeholder-gray-400 outline-none focus:ring-2 focus:ring-purple-200"
+                className={inputBase + ' w-full'}
+                style={inputStyle}
               />
             </div>
             <div className="mb-3 flex gap-2">
               <select
                 value={countryCode}
                 onChange={function (e) { setCountryCode(e.target.value); }}
-                className="bg-gray-100 rounded-xl px-2 text-sm text-gray-700 outline-none focus:ring-2 focus:ring-purple-200 shrink-0"
+                className="rounded-xl px-2 text-sm outline-none border border-transparent focus:ring-4 focus:ring-purple-200/60 shrink-0"
+                style={inputStyle}
               >
                 <option value="+91">{'\uD83C\uDDEE\uD83C\uDDF3 +91'}</option>
                 <option value="+1">{'\uD83C\uDDFA\uD83C\uDDF8 +1'}</option>
@@ -202,7 +218,8 @@ function RedeemCard() {
                 placeholder="Phone (optional)"
                 value={phone}
                 onChange={function (e) { setPhone(e.target.value); }}
-                className="flex-1 min-w-0 bg-gray-100 rounded-xl px-4 py-3 text-sm text-gray-700 placeholder-gray-400 outline-none focus:ring-2 focus:ring-purple-200"
+                className={inputBase + ' flex-1 min-w-0'}
+                style={inputStyle}
               />
             </div>
             <div className="mb-4">
@@ -211,7 +228,8 @@ function RedeemCard() {
                 placeholder="Email (optional)"
                 value={email}
                 onChange={function (e) { setEmail(e.target.value); }}
-                className="w-full bg-gray-100 rounded-xl px-4 py-3 text-sm text-gray-700 placeholder-gray-400 outline-none focus:ring-2 focus:ring-purple-200"
+                className={inputBase + ' w-full'}
+                style={inputStyle}
               />
             </div>
             <StaffPicker value={redeemedBy} onChange={setRedeemedBy} label="Who redeemed this? (optional)" />
@@ -219,15 +237,16 @@ function RedeemCard() {
               <button
                 type="button"
                 onClick={resetAll}
-                className="px-4 py-3 rounded-xl text-sm font-semibold text-gray-500 bg-gray-100 hover:bg-gray-200 transition-colors"
+                className="px-4 py-3 rounded-xl text-sm font-semibold transition-colors hover:bg-purple-100"
+                style={{ backgroundColor: RB.lav, color: RB.primary }}
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex-1 py-3 rounded-xl text-white text-sm font-semibold transition-opacity hover:opacity-90 disabled:opacity-50"
-                style={{ backgroundColor: '#7C3AED' }}
+                className="flex-1 py-3 rounded-xl text-white text-sm font-semibold transition-all duration-200 hover:-translate-y-px active:scale-[0.97] disabled:opacity-50"
+                style={primaryBtnStyle}
               >
                 {submitting ? 'Confirming\u2026' : 'Confirm Redemption'}
               </button>
@@ -239,7 +258,7 @@ function RedeemCard() {
   );
 }
 
-function RewardsCard({ isOwner }) {
+function RewardsCard({ isOwner, stats }) {
   const [rewards,     setRewards]     = useState([]);
   const [rewardText,  setRewardText]  = useState(null);
   const [loading,     setLoading]     = useState(true);
@@ -272,26 +291,54 @@ function RewardsCard({ isOwner }) {
     }
   };
 
+  var s = stats || {};
+  var givenCount = Number(s.rewards_given) || 0;
+  var pendingCount = Number(s.rewards_pending) || 0;
+
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 mb-4">
-      <h2 className="text-sm font-bold text-gray-900 mb-1">Rewards Earned</h2>
-      <p className="text-xs text-gray-400 mb-4">
+    <div className="p-5 mb-4" style={CARD_STYLE}>
+      <div className="flex items-center gap-2.5 mb-1">
+        <RbIcon name="gift" size={22} />
+        <h2 className="text-base font-extrabold" style={{ color: RB.text }}>Rewards Earned</h2>
+      </div>
+      <p className="text-xs mb-4" style={{ color: RB.muted }}>
         {rewardText ? 'Customers who\u2019ve earned: ' + rewardText : 'Customers who\u2019ve hit your referral reward threshold.'}
       </p>
+
+      <div className="grid grid-cols-2 gap-2.5 mb-4">
+        <div className="flex items-center gap-3 rounded-2xl px-3.5 py-3" style={{ backgroundColor: RB.lav }}>
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full" style={{ background: 'linear-gradient(135deg,#8B4AEF,#702CEB)' }}>
+            <RbIcon name="star" size={18} color="#FFFFFF" fill="#FFFFFF" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-xl font-extrabold leading-none tabular-nums" style={{ color: RB.text }}>{givenCount + pendingCount}</p>
+            <p className="text-[11px] mt-1" style={{ color: RB.muted }}>Total Rewards</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-3 rounded-2xl px-3.5 py-3" style={{ backgroundColor: RB.lav }}>
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white" style={{ border: '1px solid ' + RB.border }}>
+            <RbIcon name="clock" size={18} color={RB.muted} />
+          </div>
+          <div className="min-w-0">
+            <p className="text-xl font-extrabold leading-none tabular-nums" style={{ color: RB.text }}>{pendingCount}</p>
+            <p className="text-[11px] mt-1" style={{ color: RB.muted }}>Pending Rewards</p>
+          </div>
+        </div>
+      </div>
 
       {loading ? (
         <div className="space-y-2">
           {[0, 1].map(function (i) {
-            return <div key={i} className="h-12 bg-gray-100 rounded-xl animate-pulse" />;
+            return <div key={i} className="skeleton h-12 rounded-xl" />;
           })}
         </div>
       ) : rewards.length === 0 ? (
-        <p className="text-xs text-gray-400 text-center py-6">No rewards pending right now.</p>
+        <p className="text-xs text-center py-4" style={{ color: RB.muted }}>No rewards pending right now.</p>
       ) : (
         <div className="space-y-2">
           {rewards.map(function (r, i) {
             return (
-              <div key={r.customer_id} className="flex items-center gap-3 bg-amber-50 rounded-xl px-3 py-2.5">
+              <div key={r.customer_id} className="flex items-center gap-3 rounded-xl px-3 py-2.5" style={{ backgroundColor: RB.lav }}>
                 <div
                   className="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-xs shrink-0"
                   style={{ backgroundColor: avatarBg(i) }}
@@ -299,11 +346,11 @@ function RewardsCard({ isOwner }) {
                   {r.customer_name.charAt(0).toUpperCase()}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-gray-900 truncate">{r.customer_name}</p>
-                  <p className="text-[11px] text-gray-500">{r.redeemed_count + ' verified referrals'}</p>
+                  <p className="text-sm font-semibold truncate" style={{ color: RB.text }}>{r.customer_name}</p>
+                  <p className="text-[11px]" style={{ color: RB.muted }}>{r.redeemed_count + ' verified referrals'}</p>
                 </div>
                 {r.unclaimed_rewards > 1 && (
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-200 text-amber-800 shrink-0">
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0" style={{ backgroundColor: '#E6D9FD', color: RB.primary }}>
                     {'x' + r.unclaimed_rewards}
                   </span>
                 )}
@@ -311,7 +358,8 @@ function RewardsCard({ isOwner }) {
                   <button
                     onClick={function () { handleMarkGiven(r.customer_id); }}
                     disabled={claimingId === r.customer_id}
-                    className="text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-white text-amber-700 border border-amber-200 hover:bg-amber-100 transition-colors disabled:opacity-50 shrink-0"
+                    className="text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-white transition-colors hover:bg-purple-50 disabled:opacity-50 shrink-0"
+                    style={{ color: RB.primary, border: '1px solid ' + RB.border }}
                   >
                     {claimingId === r.customer_id ? '\u2026' : 'Mark as Given'}
                   </button>
@@ -481,53 +529,144 @@ function SettingsModal({ open, onClose, businessType }) {
   );
 }
 
-function StatCard({ icon, iconBg, label, value }) {
+/* --- Referral page look (colors, icons, illustrations) ---------------------- */
+const RB = {
+  primary:   '#702CEB',
+  secondary: '#8B4AEF',
+  lav:       '#F5F0FF',
+  text:      '#17133B',
+  muted:     '#777394',
+  border:    '#EAE2FA',
+};
+
+const CARD_STYLE = {
+  backgroundColor: '#FFFFFF',
+  border: '1px solid ' + RB.border,
+  borderRadius: '20px',
+  boxShadow: '0 1px 2px rgba(112,44,235,0.04), 0 10px 28px -14px rgba(112,44,235,0.22)',
+};
+
+const ICONS = {
+  users: (
+    <>
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+    </>
+  ),
+  user: (
+    <>
+      <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+      <circle cx="12" cy="7" r="4" />
+    </>
+  ),
+  gift: (
+    <>
+      <rect x="3" y="8" width="18" height="4" rx="1" />
+      <path d="M12 8v13" />
+      <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+      <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+    </>
+  ),
+  tag: (
+    <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+  ),
+  trophy: (
+    <>
+      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+      <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+      <path d="M4 22h16" />
+      <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+      <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+      <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+    </>
+  ),
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <polyline points="12 6 12 12 16 14" />
+    </>
+  ),
+  star: (
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+  ),
+  gear: (
+    <>
+      <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+      <circle cx="12" cy="12" r="3" />
+    </>
+  ),
+};
+
+function RbIcon({ name, size, color, fill }) {
+  var s = size || 20;
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-3.5">
-      <div className={'w-8 h-8 rounded-lg flex items-center justify-center mb-2 ' + iconBg}>
-        {icon}
+    <svg width={s} height={s} viewBox="0 0 24 24" fill={fill || 'none'} stroke={color || RB.primary} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {ICONS[name]}
+    </svg>
+  );
+}
+
+function GiftIllustration() {
+  return (
+    <svg width="84" height="84" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="rbGiftBody" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#B79CF7" />
+          <stop offset="1" stopColor="#8B4AEF" />
+        </linearGradient>
+        <linearGradient id="rbGiftLid" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#CDBBFA" />
+          <stop offset="1" stopColor="#A47CF4" />
+        </linearGradient>
+      </defs>
+      <ellipse cx="48" cy="86" rx="28" ry="5" fill="#702CEB" opacity="0.12" />
+      <rect x="18" y="40" width="60" height="42" rx="6" fill="url(#rbGiftBody)" />
+      <rect x="12" y="30" width="72" height="16" rx="5" fill="url(#rbGiftLid)" />
+      <rect x="43" y="30" width="10" height="52" fill="#F5F0FF" opacity="0.9" />
+      <path d="M48 30 C40 12 22 14 28 26 C31 32 44 31 48 30Z" fill="#702CEB" opacity="0.9" />
+      <path d="M48 30 C56 12 74 14 68 26 C65 32 52 31 48 30Z" fill="#8B4AEF" />
+      <circle cx="48" cy="30" r="5" fill="#5B21B6" />
+      <path d="M82 10 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#8B4AEF" opacity="0.7" />
+    </svg>
+  );
+}
+
+function PeopleIllustration() {
+  return (
+    <svg width="96" height="64" viewBox="0 0 96 64" fill="none" aria-hidden="true">
+      <ellipse cx="48" cy="40" rx="44" ry="22" fill="#F1E9FF" />
+      <circle cx="26" cy="30" r="7" fill="#D9C8FB" />
+      <path d="M14 52 a12 12 0 0 1 24 0z" fill="#D9C8FB" />
+      <circle cx="70" cy="30" r="7" fill="#D9C8FB" />
+      <path d="M58 52 a12 12 0 0 1 24 0z" fill="#D9C8FB" />
+      <circle cx="48" cy="24" r="9" fill="#B79CF7" />
+      <path d="M32 56 a16 16 0 0 1 32 0z" fill="#B79CF7" />
+    </svg>
+  );
+}
+
+function StatCard({ iconName, label, value }) {
+  return (
+    <div className="p-3.5" style={CARD_STYLE}>
+      <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl" style={{ backgroundColor: '#EFE6FF' }}>
+        <RbIcon name={iconName} size={18} />
       </div>
-      <p className="text-lg font-bold text-gray-900 leading-none tabular-nums">{value}</p>
-      <p className="text-[10px] text-gray-400 mt-1 leading-tight">{label}</p>
+      <p className="text-2xl font-extrabold leading-none tabular-nums" style={{ color: RB.text }}>{value}</p>
+      <p className="text-[11px] mt-1.5 leading-tight" style={{ color: RB.muted }}>{label}</p>
     </div>
   );
 }
 
-function StatsRow() {
-  const [stats, setStats] = useState(null);
-
-  useEffect(() => {
-    api.get('/referrals/stats').then(function (res) { setStats(res.data.data); }).catch(function () {});
-  }, []);
-
+function StatsRow({ stats }) {
   var s = stats || {};
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 mb-4">
-      <StatCard
-        iconBg="bg-purple-50"
-        icon={<svg width="16" height="16" fill="none" stroke="#7C3AED" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 100-8 4 4 0 000 8zm6 4v-2a4 4 0 00-3-3.87M9 12a4 4 0 100-8 4 4 0 000 8z" /></svg>}
-        label="Total Referred"
-        value={s.total_redeemed ?? 0}
-      />
-      <StatCard
-        iconBg="bg-blue-50"
-        icon={<svg width="16" height="16" fill="none" stroke="#3B82F6" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>}
-        label="Active Referrers"
-        value={s.active_referrers ?? 0}
-      />
-      <StatCard
-        iconBg="bg-amber-50"
-        icon={<span className="text-sm">{'\uD83C\uDF81'}</span>}
-        label="Rewards Given"
-        value={s.rewards_given ?? 0}
-      />
-      <StatCard
-        iconBg="bg-green-50"
-        icon={<svg width="16" height="16" fill="none" stroke="#10B981" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>}
-        label="Rewards Pending"
-        value={s.rewards_pending ?? 0}
-      />
+    <div className="grid grid-cols-3 gap-2.5 mb-4">
+      <StatCard iconName="users" label="Total Referrals" value={s.total_redeemed ?? 0} />
+      <StatCard iconName="user" label="Active Referrers" value={s.active_referrers ?? 0} />
+      <StatCard iconName="gift" label="Rewards Given" value={s.rewards_given ?? 0} />
     </div>
   );
 }
@@ -544,23 +683,34 @@ function ReferrersCard() {
   }, []);
 
   return (
-    <div id="tour-referral-top" className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 mb-4">
-      <h2 className="text-sm font-bold text-gray-900 mb-1">Top Referrers</h2>
-      <p className="text-xs text-gray-400 mb-4">Everyone who has referred at least one customer, ranked by points.</p>
+    <div id="tour-referral-top" className="p-5 mb-4" style={CARD_STYLE}>
+      <div className="flex items-center gap-2.5 mb-1">
+        <RbIcon name="trophy" size={22} />
+        <h2 className="text-base font-extrabold" style={{ color: RB.text }}>Top Referrers</h2>
+      </div>
+      <p className="text-xs pb-3 mb-3" style={{ color: RB.muted, borderBottom: '1px solid ' + RB.border }}>
+        Everyone who has referred at least one customer, ranked by points.
+      </p>
 
       {loading ? (
         <div className="space-y-2">
           {[0, 1, 2].map(function (i) {
-            return <div key={i} className="h-12 bg-gray-100 rounded-xl animate-pulse" />;
+            return <div key={i} className="skeleton h-12 rounded-xl" />;
           })}
         </div>
       ) : referrers.length === 0 ? (
-        <p className="text-xs text-gray-400 text-center py-6">No one has referred a customer yet.</p>
+        <div className="flex items-center justify-center gap-4 py-3">
+          <PeopleIllustration />
+          <div className="min-w-0">
+            <p className="text-sm font-bold" style={{ color: RB.text }}>No top referrers yet</p>
+            <p className="text-xs mt-0.5" style={{ color: RB.muted }}>Start inviting customers to see the leaderboard.</p>
+          </div>
+        </div>
       ) : (
         <div className="space-y-2">
           {referrers.map(function (r, i) {
             return (
-              <div key={r.customer_id} className="flex items-center gap-3 bg-gray-50 rounded-xl px-3 py-2.5">
+              <div key={r.customer_id} className="flex items-center gap-3 rounded-xl px-3 py-2.5" style={{ backgroundColor: RB.lav }}>
                 <div
                   className="w-8 h-8 rounded-full flex items-center justify-center text-white font-bold text-xs shrink-0"
                   style={{ backgroundColor: avatarBg(i) }}
@@ -568,12 +718,12 @@ function ReferrersCard() {
                   {r.customer_name.charAt(0).toUpperCase()}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-gray-900 truncate">{r.customer_name}</p>
+                  <p className="text-sm font-semibold truncate" style={{ color: RB.text }}>{r.customer_name}</p>
                   {r.rewards_claimed > 0 && (
-                    <p className="text-[11px] text-gray-400">{r.rewards_claimed + ' reward' + (r.rewards_claimed === 1 ? '' : 's') + ' given'}</p>
+                    <p className="text-[11px]" style={{ color: RB.muted }}>{r.rewards_claimed + ' reward' + (r.rewards_claimed === 1 ? '' : 's') + ' given'}</p>
                   )}
                 </div>
-                <span className="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-purple-50 text-purple-600 shrink-0">
+                <span className="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white shrink-0" style={{ color: RB.primary }}>
                   {r.points + ' point' + (r.points === 1 ? '' : 's')}
                 </span>
               </div>
@@ -590,6 +740,7 @@ function ReferralsPage() {
   const isOwner = user?.role === 'owner';
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [businessType, setBusinessType] = useState(null);
+  const [stats, setStats] = useState(null);
 
   useEffect(function() {
     setTimeout(function() {
@@ -603,33 +754,38 @@ function ReferralsPage() {
       .catch(function () {});
   }, []);
 
+  useEffect(() => {
+    api.get('/referrals/stats').then(function (res) { setStats(res.data.data); }).catch(function () {});
+  }, []);
+
   return (
     <DashboardLayout>
-      <div className="flex items-start justify-between mb-4">
-        <div>
-          <h1 className="text-xl font-bold text-gray-900">Referrals</h1>
-          <p className="text-xs text-gray-400 mt-1">
-            Verify a customer's referral code and track who's earned a reward.
+      <div className="flex items-start justify-between gap-3 mb-5">
+        <div className="min-w-0 pt-1">
+          <h1 className="text-2xl font-extrabold tracking-tight" style={{ color: RB.text }}>Referrals</h1>
+          <p className="text-sm mt-1.5 max-w-[14rem]" style={{ color: RB.muted }}>
+            Invite customers, grow your business and earn rewards.
           </p>
         </div>
-        {isOwner && (
-          <button
-            onClick={function () { setSettingsOpen(true); }}
-            title="Referral Program Settings"
-            className="w-10 h-10 rounded-full flex items-center justify-center bg-white border border-gray-200 text-gray-500 hover:text-purple-600 hover:border-purple-300 shadow-sm transition-colors shrink-0"
-          >
-            <svg width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-          </button>
-        )}
+        <div className="flex shrink-0 items-start gap-2">
+          {isOwner && (
+            <button
+              onClick={function () { setSettingsOpen(true); }}
+              title="Referral Program Settings"
+              className="w-9 h-9 rounded-full flex items-center justify-center bg-white shadow-sm transition-colors hover:bg-purple-50 shrink-0"
+              style={{ color: RB.primary, border: '1px solid ' + RB.border }}
+            >
+              <RbIcon name="gear" size={17} />
+            </button>
+          )}
+          <GiftIllustration />
+        </div>
       </div>
 
-      <StatsRow />
+      <StatsRow stats={stats} />
       <RedeemCard />
       <ReferrersCard />
-      <RewardsCard isOwner={isOwner} />
+      <RewardsCard isOwner={isOwner} stats={stats} />
 
       <SettingsModal open={settingsOpen} onClose={function () { setSettingsOpen(false); }} businessType={businessType} />
     </DashboardLayout>

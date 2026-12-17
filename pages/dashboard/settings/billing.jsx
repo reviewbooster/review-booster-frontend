@@ -1,4 +1,4 @@
-﻿/**
+/**
  * pages/dashboard/settings/billing.jsx
  * Plan & Billing -- current plan for branch managers/staff, full BillingPanel for owners.
  * Split out of the old monolithic settings.jsx into its own category page.
@@ -59,7 +59,7 @@ function BillingSettingsPage() {
 
   return (
     <DashboardLayout>
-      <div className="p-4 md:p-6 max-w-2xl">
+      <div className={'p-4 md:p-6 ' + (isReadOnly ? 'max-w-2xl' : 'max-w-6xl')}>
         <Link href="/dashboard/settings-hub" className="text-xs font-semibold text-purple-600 hover:text-purple-700 mb-2 inline-block">
           {'\u2190 Settings'}
         </Link>

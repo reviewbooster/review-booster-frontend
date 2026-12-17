@@ -1,4 +1,4 @@
-﻿/**
+/**
  * components/BillingPanel.jsx
  * The full billing UI — status banner, plan cards, UPI payment modal —
  * extracted from what used to be its own page so it can be embedded
@@ -334,20 +334,20 @@ export default function BillingPanel() {
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-4 gap-4 md:gap-6">
               {plans.map(function(plan) {
                 var isCurrent = status && status.plan === plan.slug && !status.is_suspended;
                 return (
                   <div
                     key={plan.slug}
-                    className={'bg-white rounded-2xl border p-4 md:p-6 flex flex-col ' +
+                    className={'bg-white rounded-2xl border p-4 md:p-6 flex flex-col min-w-0 ' +
                       (isCurrent ? 'border-purple-300 ring-2 ring-purple-100' : 'border-gray-100')}
                   >
                     {isCurrent && (
-                      <span className="badge badge-blue self-start mb-3">Current Plan</span>
+                      <span className="badge badge-blue self-start mb-3 whitespace-nowrap">Current Plan</span>
                     )}
                     {!isCurrent && plan.slug === 'growth' && (
-                      <span className="badge badge-blue self-start mb-3">Most popular</span>
+                      <span className="badge badge-blue self-start mb-3 whitespace-nowrap">Most popular</span>
                     )}
                     <h3 className="text-base md:text-lg font-bold text-gray-900">{plan.name}</h3>
                     <p className="text-xl md:text-2xl font-bold text-gray-900 mt-1.5 md:mt-2 mb-1">
@@ -360,8 +360,8 @@ export default function BillingPanel() {
                       ) : plan.features.map(function(f, i) {
                         return (
                           <li key={i} className="flex items-start gap-2 text-xs md:text-sm text-gray-600">
-                            <span className="text-green-500 mt-0.5">{'\u2713'}</span>
-                            <span>{f}</span>
+                            <span className="text-green-500 mt-0.5 shrink-0">{'\u2713'}</span>
+                            <span className="min-w-0 break-words">{f}</span>
                           </li>
                         );
                       })}
