@@ -8,28 +8,41 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // "brand" is now the GroX purple, so every existing brand-* class
+        // (buttons, focus rings, links) turns purple automatically.
         brand: {
-          50:  '#fff7ed',
-          100: '#ffedd5',
-          200: '#fed7aa',
-          300: '#fdba74',
-          400: '#fb923c',
-          500: '#f97316',
-          600: '#ea580c',
-          700: '#c2410c',
-          800: '#9a3412',
-          900: '#7c2d12',
+          50:  '#F8F5FF',
+          100: '#F3EDFF',
+          200: '#EDE3FF',
+          300: '#D8C5FD',
+          400: '#A78BFA',
+          500: '#7C3AED',
+          600: '#6D28D9',
+          700: '#5B21B6',
+          800: '#4C1D95',
+          900: '#2E1065',
         },
-        sidebar: '#0f172a',
+        // Secondary accent (premium upgrades and special calls to action)
+        accent: {
+          400: '#FB923C',
+          500: '#F97316',
+          600: '#EA580C',
+        },
+        navy: {
+          900: '#0F102A',
+          800: '#191638',
+        },
+        sidebar: '#0F102A',
       },
       fontFamily: {
         sans: ['Plus Jakarta Sans', 'sans-serif'],
       },
       boxShadow: {
-        card: '0 1px 2px 0 rgb(15 23 42 / 0.04), 0 4px 16px -4px rgb(15 23 42 / 0.08)',
-        'card-hover': '0 2px 4px 0 rgb(15 23 42 / 0.04), 0 14px 32px -8px rgb(15 23 42 / 0.16)',
-        'glow-sm': '0 2px 8px -2px rgb(249 115 22 / 0.45)',
-        glow: '0 8px 24px -6px rgb(249 115 22 / 0.55)',
+        card: '0 1px 2px 0 rgb(76 29 149 / 0.04), 0 8px 24px -10px rgb(76 29 149 / 0.14)',
+        'card-hover': '0 2px 4px 0 rgb(76 29 149 / 0.05), 0 18px 36px -12px rgb(76 29 149 / 0.24)',
+        'glow-sm': '0 2px 8px -2px rgb(124 58 237 / 0.5)',
+        glow: '0 8px 24px -6px rgb(124 58 237 / 0.55)',
+        'glow-orange': '0 8px 20px -6px rgb(249 115 22 / 0.55)',
       },
       transitionTimingFunction: {
         premium: 'cubic-bezier(0.22, 1, 0.36, 1)',

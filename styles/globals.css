@@ -4,6 +4,29 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------------------------------------------------------------
+   GroX design tokens
+   --------------------------------------------------------------- */
+:root {
+  --gx-purple: #7C3AED;
+  --gx-indigo: #4F46E5;
+  --gx-purple-hover: #6D28D9;
+  --gx-lav-200: #EDE3FF;
+  --gx-lav-100: #F3EDFF;
+  --gx-lav-50: #F8F5FF;
+  --gx-card: #FFFCFF;
+  --gx-border: #E9DDFB;
+  --gx-navy: #0F102A;
+  --gx-navy-2: #191638;
+  --gx-text: #111827;
+  --gx-text-2: #64748B;
+  --gx-orange: #F97316;
+  --gx-gold: #FBBF24;
+  --gx-radius-card: 20px;
+  --gx-shadow-card: 0 1px 2px rgba(76, 29, 149, 0.04), 0 8px 24px -10px rgba(76, 29, 149, 0.14);
+  --gx-shadow-hover: 0 2px 4px rgba(76, 29, 149, 0.05), 0 18px 36px -12px rgba(76, 29, 149, 0.24);
+}
+
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
 
@@ -17,29 +40,41 @@
   }
 
   body {
-    @apply text-gray-900 font-sans;
-    background-color: #f8fafc;
-    background-image:
-      radial-gradient(900px 400px at 100% -10%, rgb(249 115 22 / 0.06), transparent 60%),
-      radial-gradient(700px 360px at -10% 0%, rgb(124 58 237 / 0.05), transparent 60%);
-    background-attachment: fixed;
+    @apply font-sans;
+    color: var(--gx-text);
+    background-color: var(--gx-lav-100);
     overflow-x: hidden;
     width: 100%;
   }
 
+  /* Soft lavender wave workspace background. A fixed layer (not
+     background-attachment: fixed) so it also works on iPhone. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--gx-lav-100);
+    background-image: url('/images/gx-workspace-bg.jpg'), linear-gradient(180deg, #EDE3FF 0%, #F8F5FF 100%);
+    background-size: cover, cover;
+    background-position: center, center;
+    background-repeat: no-repeat, no-repeat;
+  }
+
   h1, h2, h3 { letter-spacing: -0.02em; }
 
-  ::selection { background: rgb(249 115 22 / 0.2); }
+  ::selection { background: rgb(124 58 237 / 0.2); }
 
   :focus-visible {
-    outline: 2px solid rgb(249 115 22 / 0.6);
+    outline: 2px solid rgb(124 58 237 / 0.6);
     outline-offset: 2px;
   }
 
   ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-track { @apply bg-transparent; }
-  ::-webkit-scrollbar-thumb { @apply bg-gray-300 rounded-full; }
-  ::-webkit-scrollbar-thumb:hover { @apply bg-gray-400; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #D8C5FD; border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #A78BFA; }
 }
 
 @layer components {
@@ -54,11 +89,19 @@
   }
   .btn-secondary {
     @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl
-           bg-white text-gray-700 font-semibold text-sm border border-gray-200 shadow-sm
-           hover:bg-gray-50 hover:border-gray-300 hover:-translate-y-px
+           bg-brand-100 text-brand-700 font-semibold text-sm border border-brand-200
+           hover:bg-brand-200 hover:-translate-y-px
            active:translate-y-0 active:scale-[0.97]
            transition-all duration-200 ease-premium
            disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0;
+  }
+  /* Orange is reserved for premium upgrades and special calls to action */
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl
+           bg-gradient-to-b from-accent-400 to-accent-600 text-white font-semibold text-sm
+           shadow-glow-orange hover:-translate-y-px
+           active:translate-y-0 active:scale-[0.97]
+           transition-all duration-200 ease-premium;
   }
   .btn-danger {
     @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl
@@ -71,26 +114,30 @@
   .btn-ghost {
     @apply inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl
            text-gray-500 font-medium text-sm
-           hover:bg-gray-100 hover:text-gray-800 active:scale-[0.97]
+           hover:bg-brand-100 hover:text-brand-700 active:scale-[0.97]
            transition-all duration-200 ease-premium;
   }
 
   /* ---- Form inputs ---- */
   .input {
-    @apply w-full px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white/90
+    @apply w-full px-3.5 py-2.5 rounded-xl border bg-white/90
            text-base sm:text-sm text-gray-900 placeholder-gray-400
-           hover:border-gray-300
            focus:outline-none focus:ring-4 focus:ring-brand-500/15 focus:border-brand-500
            transition-all duration-200 ease-premium;
+    border-color: #E2D5F8;
   }
+  .input:hover { border-color: #C9B2F5; }
   .label {
     @apply block text-sm font-semibold text-gray-700 mb-1.5;
   }
 
   /* ---- Cards ---- */
   .card {
-    @apply bg-white rounded-2xl border border-gray-100 shadow-card p-6
-           transition-all duration-300 ease-premium;
+    @apply p-6 border transition-all duration-300 ease-premium;
+    background-color: var(--gx-card);
+    border-color: var(--gx-border);
+    border-radius: var(--gx-radius-card);
+    box-shadow: var(--gx-shadow-card);
     animation: riseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
   .card:nth-child(2) { animation-delay: 0.05s; }
@@ -100,10 +147,13 @@
   .card:nth-child(6) { animation-delay: 0.25s; }
 
   .hover-lift {
-    @apply transition-all duration-300 ease-premium hover:-translate-y-0.5 hover:shadow-card-hover;
+    @apply transition-all duration-300 ease-premium hover:-translate-y-0.5;
   }
+  .hover-lift:hover { box-shadow: var(--gx-shadow-hover); }
+
   .glass {
-    @apply bg-white/70 border border-white/60 backdrop-blur-xl shadow-card;
+    @apply bg-white/70 border border-white/60 backdrop-blur-xl;
+    box-shadow: var(--gx-shadow-card);
   }
 
   /* ---- Badges ---- */
@@ -114,7 +164,7 @@
   .badge-red    { @apply badge bg-red-50    text-red-700    ring-1 ring-inset ring-red-600/15; }
   .badge-orange { @apply badge bg-orange-50 text-orange-700 ring-1 ring-inset ring-orange-600/15; }
   .badge-gray   { @apply badge bg-gray-100  text-gray-600   ring-1 ring-inset ring-gray-500/10; }
-  .badge-blue   { @apply badge bg-blue-50   text-blue-700   ring-1 ring-inset ring-blue-600/15; }
+  .badge-blue   { @apply badge bg-brand-100 text-brand-700  ring-1 ring-inset ring-brand-600/15; }
 
   /* ---- Page header ---- */
   .page-header {
@@ -122,29 +172,38 @@
     animation: riseIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
   .page-title {
-    @apply text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight;
+    @apply text-2xl sm:text-3xl font-extrabold tracking-tight;
+    color: var(--gx-navy);
   }
   .page-subtitle {
-    @apply text-sm text-gray-500 mt-1;
+    @apply text-sm mt-1;
+    color: var(--gx-text-2);
   }
 
   /* ---- Table ---- */
   .table-wrapper {
-    @apply overflow-x-auto rounded-2xl border border-gray-100 bg-white shadow-card;
+    @apply overflow-x-auto border;
+    background-color: var(--gx-card);
+    border-color: var(--gx-border);
+    border-radius: var(--gx-radius-card);
+    box-shadow: var(--gx-shadow-card);
   }
   .table {
     @apply w-full text-sm;
   }
   .table th {
-    @apply px-4 py-3 text-left text-[11px] font-bold text-gray-500 uppercase tracking-wider
-           border-b border-gray-100 bg-gray-50/80;
+    @apply px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider border-b;
+    color: var(--gx-text-2);
+    background-color: var(--gx-lav-50);
+    border-color: var(--gx-border);
   }
   .table td {
-    @apply px-4 py-3.5 text-gray-700 border-b border-gray-50;
+    @apply px-4 py-3.5 text-gray-700 border-b;
+    border-color: #F3EDFF;
   }
-  .table tr:last-child td { @apply border-b-0; }
+  .table tr:last-child td { border-bottom-width: 0; }
   .table tr td { transition: background-color 0.15s ease; }
-  .table tr:hover td { @apply bg-orange-50/40; }
+  .table tr:hover td { background-color: rgb(124 58 237 / 0.04); }
 
   /* ---- Empty state ---- */
   .empty-state {
@@ -155,10 +214,12 @@
     @apply text-5xl mb-4 animate-float;
   }
   .empty-title {
-    @apply text-base font-bold text-gray-800 mb-1;
+    @apply text-base font-bold mb-1;
+    color: var(--gx-navy);
   }
   .empty-desc {
-    @apply text-sm text-gray-400 max-w-xs;
+    @apply text-sm max-w-xs;
+    color: var(--gx-text-2);
   }
 
   /* ---- Spinner and skeleton ---- */
@@ -167,7 +228,7 @@
   }
   .skeleton {
     @apply rounded-lg animate-shimmer;
-    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 37%, #f1f5f9 63%);
+    background: linear-gradient(90deg, #F3EDFF 25%, #E9DDFB 37%, #F3EDFF 63%);
     background-size: 200% 100%;
   }
 
@@ -180,11 +241,95 @@
   }
 }
 
-/* Entrance animation (backwards fill so no leftover transform breaks fixed modals) */
 @keyframes riseIn {
   from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+
+/* ---------------------------------------------------------------
+   Dashboard shell: let the lavender wave background show through
+   --------------------------------------------------------------- */
+.flex.min-h-screen.bg-gray-50 { background-color: transparent; }
+
+/* Plain white panels inside the page area become warm white with a
+   thin lavender border (many pages use raw Tailwind instead of .card) */
+main .bg-white { background-color: var(--gx-card); }
+main .bg-gray-50 { background-color: var(--gx-lav-50); }
+main .bg-gray-100 { background-color: var(--gx-lav-100); }
+main .hover\:bg-gray-50:hover { background-color: var(--gx-lav-50); }
+main .border-gray-100 { border-color: #EFE6FD; }
+main .border-gray-200 { border-color: #E2D5F8; }
+main .shadow-sm { box-shadow: 0 1px 2px rgba(76, 29, 149, 0.05), 0 6px 18px -8px rgba(76, 29, 149, 0.12); }
+
+/* KPI card tints (StatCard accent) */
+.card.stat-tint-purple { background-image: linear-gradient(160deg, #FFFCFF 30%, #F1E8FF 100%); }
+.card.stat-tint-orange { background-image: linear-gradient(160deg, #FFFCFF 30%, #FFEBDD 100%); }
+.card.stat-tint-green  { background-image: linear-gradient(160deg, #FFFCFF 30%, #E4F7EC 100%); }
+.card.stat-tint-pink   { background-image: linear-gradient(160deg, #FFFCFF 30%, #FDE6EF 100%); }
+
+/* ---------------------------------------------------------------
+   Dark navy-purple sidebar (desktop sidebar + mobile drawer).
+   Re-colours the existing markup, so no navigation logic changes.
+   --------------------------------------------------------------- */
+.sidebar-dark.bg-white {
+  background-color: var(--gx-navy);
+  background-image: url('/images/gx-sidebar-bg.jpg');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  border-color: rgba(255, 255, 255, 0.06);
+  color: #E5E7EB;
+}
+.sidebar-dark img[src*="logo"] { filter: brightness(0) invert(1); }
+
+.sidebar-dark .border-gray-100,
+.sidebar-dark .border-gray-200 { border-color: rgba(255, 255, 255, 0.08); }
+
+.sidebar-dark .text-gray-300,
+.sidebar-dark .text-gray-400 { color: #A1A1AA; }
+.sidebar-dark .text-gray-500 { color: #B8BACB; }
+.sidebar-dark .text-gray-600,
+.sidebar-dark .text-gray-700 { color: #E5E7EB; }
+.sidebar-dark .text-gray-800,
+.sidebar-dark .text-gray-900 { color: #FFFFFF; }
+.sidebar-dark .hover\:text-gray-600:hover,
+.sidebar-dark .hover\:text-gray-700:hover,
+.sidebar-dark .hover\:text-gray-900:hover { color: #FFFFFF; }
+
+.sidebar-dark .bg-gray-50,
+.sidebar-dark .bg-gray-100,
+.sidebar-dark .hover\:bg-gray-50:hover,
+.sidebar-dark .hover\:bg-gray-100:hover { background-color: rgba(255, 255, 255, 0.07); }
+
+.sidebar-dark .bg-purple-50,
+.sidebar-dark .bg-purple-100 { background-color: rgba(139, 92, 246, 0.22); }
+.sidebar-dark .text-purple-600,
+.sidebar-dark .text-purple-700 { color: #C4B5FD; }
+.sidebar-dark .border-purple-200 { border-color: rgba(167, 139, 250, 0.35); }
+.sidebar-dark .hover\:bg-purple-50:hover { background-color: rgba(124, 58, 237, 0.2); }
+
+.sidebar-dark .bg-amber-50 { background-color: rgba(245, 158, 11, 0.16); }
+.sidebar-dark .text-amber-700 { color: #FCD34D; }
+.sidebar-dark .border-amber-200 { border-color: rgba(245, 158, 11, 0.3); }
+
+.sidebar-dark .text-red-500 { color: #F87171; }
+.sidebar-dark .hover\:bg-red-50:hover { background-color: rgba(239, 68, 68, 0.14); }
+
+/* Popups opened from the sidebar (profile menu, notifications) */
+.sidebar-dark .bg-white {
+  background-color: var(--gx-navy-2);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Active navigation item: purple gradient pill */
+.sidebar-dark nav a.bg-purple-50 {
+  background-image: linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%);
+  background-color: transparent;
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px -8px rgba(124, 58, 237, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.sidebar-dark ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); }
 
 /* Respect users who turn animations off */
 @media (prefers-reduced-motion: reduce) {

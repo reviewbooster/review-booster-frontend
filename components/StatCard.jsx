@@ -15,11 +15,13 @@
 import { useState, useEffect, useRef } from 'react';
 
 const ACCENTS = {
-  orange: 'bg-gradient-to-br from-brand-400 to-brand-600 text-white',
+  orange: 'bg-gradient-to-br from-orange-400 to-orange-600 text-white',
   green:  'bg-gradient-to-br from-emerald-400 to-emerald-600 text-white',
-  blue:   'bg-gradient-to-br from-blue-400 to-blue-600 text-white',
+  blue:   'bg-gradient-to-br from-brand-400 to-brand-600 text-white',
   red:    'bg-gradient-to-br from-red-400 to-red-600 text-white',
 };
+
+const TINTS = { orange: 'stat-tint-orange', green: 'stat-tint-green', blue: 'stat-tint-purple', red: 'stat-tint-pink' };
 
 function parseValue(v) {
   var s = typeof v === 'number' ? String(v) : (typeof v === 'string' ? v.trim() : '');
@@ -71,7 +73,7 @@ export default function StatCard({
   accent = 'orange',
 }) {
   return (
-    <div className="card hover-lift">
+    <div className={"card hover-lift " + (TINTS[accent] || TINTS.orange)}>
       <div className="flex items-start justify-between mb-4">
         <p className="text-sm font-semibold text-gray-500">{title}</p>
         <span className={`w-10 h-10 flex items-center justify-center rounded-xl shadow-sm text-lg ${ACCENTS[accent] || ACCENTS.orange}`}>

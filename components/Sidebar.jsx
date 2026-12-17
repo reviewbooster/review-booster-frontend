@@ -1,4 +1,4 @@
-﻿import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useAuth } from "../context/AuthContext";
@@ -6,6 +6,7 @@ import CommandPalette from "./CommandPalette";
 import ChangePasswordModal from "./ChangePasswordModal";
 import api from "../lib/api";
 import NotificationDropdown from "./NotificationDropdown";
+import SidebarUpgradeCard from "./SidebarUpgradeCard";
 import { useProductFeatures } from "../context/ProductFeaturesContext";
 
 // Flat top-level nav -- each item is a hub/landing page. matchPrefixes lists
@@ -472,7 +473,7 @@ export default function Sidebar({ unresolvedCount = 0, resetRequestCount = 0 }) 
   return (
     <>
       {/* -------- DESKTOP SIDEBAR -------- */}
-      <aside id="desktop-sidebar" className="hidden md:flex fixed inset-y-0 left-0 w-60 bg-white border-r border-gray-100 flex-col z-30">
+      <aside id="desktop-sidebar" className="sidebar-dark hidden md:flex fixed inset-y-0 left-0 w-60 bg-white border-r border-gray-100 flex-col z-30">
 
         <div className="px-6 py-5 border-b border-gray-100">
           <div className="flex items-center justify-between">
@@ -548,6 +549,7 @@ export default function Sidebar({ unresolvedCount = 0, resetRequestCount = 0 }) 
           )}
         </nav>
 
+<SidebarUpgradeCard planInfo={planInfo} role={user?.role} />
 <div className="px-3 py-4 border-t border-gray-100" ref={desktopRef}>
           <div className="relative">
             <button
@@ -768,7 +770,7 @@ export default function Sidebar({ unresolvedCount = 0, resetRequestCount = 0 }) 
         onClick={function() { setDrawerOpen(false); }}
       />
       <div
-        className={"fixed inset-y-0 left-0 w-72 bg-white z-50 md:hidden flex flex-col shadow-2xl transition-transform duration-300 " + (drawerOpen ? "translate-x-0" : "-translate-x-full")}
+        className={"sidebar-dark fixed inset-y-0 left-0 w-72 bg-white z-50 md:hidden flex flex-col shadow-2xl transition-transform duration-300 " + (drawerOpen ? "translate-x-0" : "-translate-x-full")}
       >
         <div className="flex items-center justify-between px-5 h-14 border-b border-gray-100 shrink-0">
           <div className="flex items-center gap-2">

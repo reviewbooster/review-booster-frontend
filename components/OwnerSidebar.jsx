@@ -1,4 +1,4 @@
-﻿/**
+/**
  * components/OwnerSidebar.jsx
  *
  * Phase 2 (Owner Dashboard & Multi-Location spec, section 4): the Owner
@@ -170,7 +170,7 @@ export default function OwnerSidebar() {
   return (
     <>
       {/* -------- DESKTOP SIDEBAR -------- */}
-      <aside className="hidden md:flex fixed inset-y-0 left-0 w-60 bg-white border-r border-gray-100 flex-col z-30">
+      <aside className="sidebar-dark hidden md:flex fixed inset-y-0 left-0 w-60 bg-white border-r border-gray-100 flex-col z-30">
         <div className="px-6 py-5 border-b border-gray-100">
           <div className="flex flex-col items-start gap-1.5">
             <img src="/logo-lockup.png" alt="GroX" className="h-8 w-auto pointer-events-none" />
